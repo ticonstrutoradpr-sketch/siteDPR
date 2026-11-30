@@ -328,24 +328,40 @@
   </div>
 
   <!-- voce ja tem o terreno? -->
-  <!-- sobre a DPR (institucional): frase que se acende com a rolagem, fatos, link para /sobre e fotos em camadas (assets/inst.js) -->
+  <!-- sobre a DPR (institucional): 4 atos com a rolagem; o desenho da casa se traca, ganha cor, vira foto e a porta se abre (assets/inst.js) -->
   <section class="inst" id="sobre" aria-labelledby="titulo-inst">
     <div class="inst-fixo">
       <div class="cont inst-grade">
         <div class="inst-txt">
           <h2 id="titulo-inst" class="inst-rot">Sobre a DPR</h2>
-          <p class="inst-frase"><span>A</span> <span>DPR</span> <span>é</span> <span>uma</span> <span>construtora</span> <span>e</span> <span>incorporadora</span> <span>de</span> <span>Cotia</span> <span>e</span> <span>região.</span> <span>Projetamos,</span> <span>cuidamos</span> <span>do</span> <span>financiamento</span> <span>pela</span> <span>Caixa</span> <span>e</span> <span>construímos</span> <span>a</span> <span class="dourada">casa</span> <span>da</span> <span>sua</span> <span class="dourada">família,</span> <span>do</span> <span>primeiro</span> <span>desenho</span> <span>à</span> <span>entrega</span> <span>da</span> <span class="dourada">chave.</span></p>
-          <div class="inst-fatos">
-            <div class="inst-fato"><b>5</b><span>empreendimentos em Cotia, Itapevi e Itatinga</span></div>
-            <div class="inst-fato"><b>Faixas 1 e 2</b><span>do Minha Casa, Minha Vida</span></div>
-            <div class="inst-fato"><b>1 empresa</b><span>do projeto à entrega da chave</span></div>
+          <p class="inst-intro">Construtora e incorporadora de Cotia e região. Uma só empresa, do primeiro desenho à entrega da chave.</p>
+          <div class="inst-atos">
+            <div class="inst-ato agora"><h3 class="inst-verbo">Desenhamos.</h3><p>Cada casa começa no papel: o terreno, a planta e cada detalhe pensados para a rotina da sua família.</p></div>
+            <div class="inst-ato"><h3 class="inst-verbo">Financiamos.</h3><p>Cuidamos da aprovação pela Caixa no Minha Casa, Minha Vida, faixas 1 e 2, e explicamos cada passo.</p></div>
+            <div class="inst-ato"><h3 class="inst-verbo">Construímos.</h3><p>Quem projeta é quem constrói: 5 empreendimentos em Cotia, Itapevi e Itatinga, com a mesma equipe do início ao fim.</p></div>
+            <div class="inst-ato"><h3 class="inst-verbo">Entregamos.</h3><p>A chave na sua mão. Daqui para frente, a casa é da sua família.</p></div>
           </div>
-          <a class="botao botao-escuro inst-link" href="/sobre">Conheça a DPR</a>
+          <ol class="inst-trilha"><li>Projeto</li><li>Financiamento</li><li>Obra</li><li>Chave</li></ol>
+          <div class="inst-fim">
+            <div class="inst-fatos">
+              <div class="inst-fato"><b>5</b><span>empreendimentos em Cotia, Itapevi e Itatinga</span></div>
+              <div class="inst-fato"><b>Faixas 1 e 2</b><span>do Minha Casa, Minha Vida</span></div>
+              <div class="inst-fato"><b>1 empresa</b><span>do projeto à entrega da chave</span></div>
+            </div>
+            <a class="botao botao-escuro inst-link" href="/sobre">Conheça a DPR</a>
+          </div>
         </div>
-        <div class="inst-fotos" aria-hidden="true">
-          <figure class="inst-foto f1"><img src="/fotos/caucaia2/centro-comercial-900.webp" alt="" loading="lazy"><figcaption>Villaggio Caucaia II</figcaption></figure>
-          <figure class="inst-foto f2"><img src="/fotos/emp/caucaia1-casa.webp" alt="" loading="lazy"><figcaption>Villaggio Caucaia I</figcaption></figure>
-          <figure class="inst-foto f3"><img src="/fotos/obras/entregue-cozinha.webp" alt="" loading="lazy"><figcaption>Casa entregue</figcaption></figure>
+        <div class="inst-cena" aria-hidden="true">
+          <div class="inst-quadro">
+            <div class="inst-camada">
+              <img class="inst-foto" src="/fotos/emp/caucaia1-casa.webp" alt="" loading="lazy">
+              <img class="inst-esboco" src="/fotos/emp/caucaia1-casa-esboco.webp" alt="" loading="lazy">
+            </div>
+            <div class="inst-dentro"><img src="/fotos/obras/projeto-quarto.webp" alt="" loading="lazy"></div>
+            <div class="inst-camada inst-folhas"><div class="inst-porta"><img src="/fotos/emp/caucaia1-casa.webp" alt="" loading="lazy"></div></div>
+            <i class="inst-luz"></i>
+          </div>
+          <p class="inst-legenda"><span>Villaggio Caucaia I</span><span>Cotia, SP</span></p>
         </div>
       </div>
     </div>
