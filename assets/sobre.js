@@ -11,49 +11,62 @@
 
   function prog(sec) { var H = window.innerHeight; return limita(-sec.getBoundingClientRect().top / Math.max(1, sec.offsetHeight - H)); }
 
-  /* abertura no ceu (efeito da referencia danilodemarco.com, com o mergulho na porta da casa em vez do olho).
-     Tres tomadas: T0 de perto no engenheiro (1.5x) -> T1 cena inteira (o ceu se afasta, as nuvens passam pela camera)
-     -> T2 porta no centro a 26x. Quadro abre 0-.06, T0->T1 0-.38, T1->T2 .38-.8, veu marfim .6-.74;
-     o titulo (.sb-abre, margin-top -60svh) sobe por cima do fim do palco. Atras da cena, a mesma imagem desfocada
-     cobre o que sobra da tela (no celular a cena inteira nao enche a altura). */
-  var ceu = $('.sb-ceu'), cena = $('.sb-ceu-cena'), quadroCeu = $('.sb-ceu-quadro'), veu = $('.sb-ceu-veu'), ceuTxt = $('.sb-ceu-txt');
-  var nuvens = $$('.sb-nuvem');
-  var IMG_W = 1625, IMG_H = 968, CAIXA = [640, 10, 1265, 950]; /* engenheiro + bolha, em px da imagem */
-  var HOMEM = [.585, .2], PORTA = [.625, .715];
+  /* abertura no ceu, como danilodemarco.com (la o mergulho e no olho; aqui e na porta da casa).
+     T0 (inicio): titulo no marfim, o ceu num painel que comeca no topo da bolha, a bolha inteira e o engenheiro
+     recortado (.sb-ceu-recorte, mesma transformacao da cena) saindo do painel por cima do marfim.
+     0-.25 o painel abre ate a tela e a camera vai para T1 (cena cobrindo a tela); as nuvens passam pela camera;
+     .3-.8 mergulho ate 26x com a porta indo para o centro (T2); veu marfim .6-.74; o titulo (.sb-abre,
+     margin-top -60svh) sobe por cima do fim do palco. Coordenadas em px de ceu-largo.webp (2425x968 = a foto
+     original de 1625 px com 400 px de ceu espelhado de cada lado). */
+  var ceu = $('.sb-ceu'), cenas = $$('.sb-ceu-cena'), quadroCeu = $('.sb-ceu-quadro'), veu = $('.sb-ceu-veu'), ceuTxt = $('.sb-ceu-txt');
+  var recorte = $('.sb-ceu-recorte'), cabeca = $('.sb-ceu-cabeca'), nuvens = $$('.sb-nuvem');
+  var IMG_W = 2425, IMG_H = 968;
+  var BOLHA_X = 1352, CAPACETE_Y = 10, BOLHA_TOPO_Y = 318, CAIXA_W = 625, CAIXA_H = 930, CAIXA_CY = 475; /* engenheiro + bolha */
+  var PORTA = [1416, 692];
   var suave = function (t) { return t * t * (3 - 2 * t); };
   var faixa = function (p, a, b) { return limita((p - a) / (b - a)); };
   var mistura = function (a, b, t) { return a + (b - a) * t; };
   function cenaCeu() {
-    if (!ceu || !cena) return;
-    var W = window.innerWidth, H = window.innerHeight;
-    var cobre = Math.max(W / IMG_W, H / IMG_H);
-    var b = W > H ? cobre : Math.min(cobre, W * .92 / (CAIXA[2] - CAIXA[0]));
+    if (!ceu || !cenas.length) return;
+    var W = window.innerWidth, H = window.innerHeight, deitada = W > H;
+    /* T0: a cena inteira cabe na tela; no celular o engenheiro comeca abaixo do titulo */
+    var topo0 = deitada ? H * .1 : Math.max(H * .1, cabeca.offsetTop + cabeca.offsetHeight + 14);
+    var b = Math.min((H * 1.02 - topo0) / CAIXA_H, W * .96 / CAIXA_W);
     var iw = IMG_W * b, ih = IMG_H * b;
-    cena.style.width = iw + 'px'; cena.style.height = ih + 'px';
+    cenas.forEach(function (c) { c.style.width = iw + 'px'; c.style.height = ih + 'px'; });
     /* tomada = [escala, x e y do ponto na cena, x e y desse ponto na tela] */
-    var T0 = [1.5, HOMEM[0] * iw, HOMEM[1] * ih, W / 2, H * .42];
-    var T1 = [1, (CAIXA[0] + CAIXA[2]) / 2 * b, (CAIXA[1] + CAIXA[3]) / 2 * b, W / 2, H / 2];
-    if (W > H) T1[3] = Math.min(T1[1], Math.max(W - iw + T1[1], W / 2)); /* deitada: a imagem sempre cobre a largura */
-    var T2 = [26, PORTA[0] * iw, PORTA[1] * ih, W / 2, H / 2];
+    var T0 = [1, BOLHA_X * b, CAPACETE_Y * b, W / 2, topo0];
+    var b1 = deitada ? Math.max(W / IMG_W, H / IMG_H) : Math.min(Math.max(W / IMG_W, H / IMG_H), W * .92 / CAIXA_W);
+    var s1 = b1 / b, lx1 = BOLHA_X * b, ly1 = CAIXA_CY * b, gx1 = W / 2, gy1 = H / 2;
+    if (deitada) { /* a foto sempre cobre a tela inteira */
+      gx1 = Math.min(lx1 * s1, Math.max(W - (iw - lx1) * s1, gx1));
+      gy1 = Math.min(ly1 * s1, Math.max(H - (ih - ly1) * s1, gy1));
+    }
+    var T1 = [s1, lx1, ly1, gx1, gy1];
+    var T2 = [s1 * 26, PORTA[0] * b, PORTA[1] * b, W / 2, H / 2];
+    var painel = topo0 + (BOLHA_TOPO_Y - CAPACETE_Y) * b; /* o painel comeca no topo da bolha */
     if (!calmo && ceu.getBoundingClientRect().bottom < 0) return;
-    var p = calmo ? .38 : prog(ceu), s, lx, ly, gx, gy;
-    if (p < .38) {
-      var t = suave(faixa(p, 0, .38));
+    var p = calmo ? 0 : prog(ceu), s, lx, ly, gx, gy;
+    if (p < .3) {
+      var t = suave(faixa(p, 0, .25));
       s = T0[0] * Math.pow(T1[0] / T0[0], t);
       lx = mistura(T0[1], T1[1], t); ly = mistura(T0[2], T1[2], t); gx = mistura(T0[3], T1[3], t); gy = mistura(T0[4], T1[4], t);
     } else {
-      var m = faixa(p, .38, .8), k = suave(faixa(p, .38, .68));
-      s = Math.pow(T2[0], m * m);
+      var m = faixa(p, .3, .8), k = suave(faixa(p, .3, .6));
+      s = T1[0] * Math.pow(26, m * m);
       lx = mistura(T1[1], T2[1], k); ly = mistura(T1[2], T2[2], k); gx = mistura(T1[3], T2[3], k); gy = mistura(T1[4], T2[4], k);
     }
-    cena.style.transform = 'translate(' + (gx - s * lx).toFixed(1) + 'px,' + (gy - s * ly).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    var tr = 'translate(' + (gx - s * lx).toFixed(1) + 'px,' + (gy - s * ly).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    cenas.forEach(function (c) { c.style.transform = tr; });
+    quadroCeu.style.setProperty('--qt', (painel * (1 - suave(faixa(p, 0, .25)))).toFixed(1) + 'px');
     if (calmo) return;
-    var c = suave(faixa(p, .02, .36));
+    var c = suave(faixa(p, .04, .34));
     nuvens.forEach(function (n) {
       n.style.transform = 'translate(' + (n.dataset.dx * c * 60).toFixed(2) + '%,' + (n.dataset.dy * c * 60).toFixed(2) + '%) scale(' + (1 + 1.6 * c).toFixed(3) + ')';
       n.style.opacity = (1 - suave(faixa(c, .35, 1))).toFixed(3);
     });
-    quadroCeu.style.setProperty('--qa', (1 - suave(faixa(p, 0, .06))).toFixed(3));
+    recorte.style.setProperty('--rc', (1 - faixa(p, .26, .32)).toFixed(3));
+    cabeca.style.setProperty('--cab', (1 - faixa(p, 0, .14)).toFixed(3));
     ceuTxt.style.setProperty('--tx', (1 - faixa(p, .03, .12)).toFixed(3));
     veu.style.setProperty('--veu', suave(faixa(p, .6, .74)).toFixed(3));
   }
