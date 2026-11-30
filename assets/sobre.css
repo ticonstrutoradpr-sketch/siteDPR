@@ -7,7 +7,7 @@
 .sb-rot::before { content: ''; width: 34px; height: 1px; background: var(--areia); }
 
 /* 0. abertura no ceu: o quadro abre, o ceu se afasta, as nuvens passam pela camera e ela mergulha na porta (sobre.js) */
-.sb-ceu { position: relative; height: 400vh; height: 400svh; background: var(--marfim); }
+.sb-ceu { position: relative; height: 500vh; height: 500svh; background: var(--marfim); }
 .sb-ceu-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; animation: sb-ceu-entra 1.2s ease .1s backwards; }
 @keyframes sb-ceu-entra { from { opacity: 0; } }
 .sb-ceu-cabeca { position: absolute; left: 0; right: 0; top: calc(var(--topo) + 1.5vh); opacity: var(--cab, 1); transform: translateY(calc((1 - var(--cab, 1)) * -50px)); }
@@ -28,7 +28,21 @@
 .sb-ceu-txt .sb-desce { color: var(--marfim); text-shadow: 0 1px 14px rgba(26, 25, 24, .35); }
 .sb-ceu-txt .sb-desce i { background: rgba(244, 241, 236, .4); }
 .sb-ceu-txt .sb-desce i::after { background: var(--marfim); }
-.sb-ceu-veu { position: absolute; inset: 0; background: var(--marfim); opacity: var(--veu, 0); pointer-events: none; }
+/* a porta: desenhada (nitida em qualquer zoom), posta pelo JS em cima da porta da foto; abre para dentro, dobradica a direita */
+.sb-porta { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: var(--po, 0); pointer-events: none; perspective: var(--pp, 600px); background: radial-gradient(ellipse at 40% 45%, #fffaf0 0%, #fbe7c3 45%, #f0c98d 100%); box-shadow: 0 0 calc(var(--ab, 0) * 9vw) calc(var(--ab, 0) * 3vw) rgba(255, 214, 150, calc(var(--ab, 0) * .75)); }
+.sb-porta-folha { position: absolute; inset: 0; transform-origin: 100% 50%; transform: rotateY(calc(var(--ab, 0) * -108deg)); background: linear-gradient(90deg, rgba(0, 0, 0, .18), rgba(255, 255, 255, .04) 30%, rgba(0, 0, 0, .1)), repeating-linear-gradient(90deg, #4a372c 0 4%, #4d392e 4% 7%, #48362b 7% 11%), #4a372c; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35); filter: brightness(calc(1 - var(--ab, 0) * .45)); }
+.sb-porta-folha i, .sb-porta-folha::after { position: absolute; left: 7%; top: 47%; width: 6%; height: 15%; border-radius: 2px; background: linear-gradient(180deg, #e9e5df, #9c968e); box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.sb-porta-folha::after { content: ''; left: auto; right: 9%; top: 49%; width: 4%; height: 9%; }
+
+/* depois da porta: luz dourada com raios girando, poeira brilhando e "Pode entrar." */
+.sb-ceu-veu { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 46%, #fffaf0 0%, #f9ecd4 42%, #efe2cb 75%, var(--marfim) 100%); opacity: var(--veu, 0); pointer-events: none; }
+.sb-raios { position: absolute; left: 50%; top: 46%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; background: repeating-conic-gradient(from 0deg, rgba(255, 228, 180, 0) 0deg 9deg, rgba(255, 228, 180, .6) 11deg 13deg, rgba(255, 228, 180, 0) 15deg 24deg); -webkit-mask: radial-gradient(circle, #000 0, rgba(0, 0, 0, .6) 18%, transparent 42%); mask: radial-gradient(circle, #000 0, rgba(0, 0, 0, .6) 18%, transparent 42%); filter: blur(14px); animation: sb-gira 60s linear infinite; }
+@keyframes sb-gira { to { transform: rotate(360deg); } }
+.sb-poeira { position: absolute; inset: 0; }
+.sb-poeira span { position: absolute; left: var(--x); top: var(--y); width: var(--t); height: var(--t); border-radius: 50%; background: #fff6e0; box-shadow: 0 0 calc(var(--t) * 3) rgba(255, 214, 150, .9); opacity: 0; animation: sb-po var(--d) ease-in-out var(--a) infinite; }
+@keyframes sb-po { 0% { opacity: 0; transform: translate(0, 0); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx), -14vh); } }
+.sb-entrar { position: absolute; left: 0; right: 0; top: 50%; margin: 0; text-align: center; font: 200 clamp(52px, 8vw, 140px)/1 var(--titulo); letter-spacing: -.045em; color: var(--grafite); opacity: var(--en, 0); transform: translateY(calc(-50% + (1 - var(--en, 0)) * 40px)); filter: blur(calc((1 - var(--en, 0)) * 8px)); }
+.sb-entrar em { font-style: italic; color: var(--areia-escura); }
 
 /* 1. titulo: as animacoes esperam o mergulho terminar (.chegou pelo sobre.js) */
 .sb-abre { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; padding: calc(var(--topo) + 60px) 0 clamp(60px, 10vh, 110px); overflow: hidden; background: radial-gradient(ellipse at 70% 40%, #fbf9f5 0%, var(--marfim) 55%, var(--papel) 100%); }
@@ -127,7 +141,7 @@
 .sb-fim-acoes { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; margin-top: 34px; }
 
 @media (max-width: 899px) {
-  .sb-ceu { height: 340vh; height: 340svh; }
+  .sb-ceu { height: 440vh; height: 440svh; }
   .sb-ceu-lista { display: none; }
   .sb-abre { align-items: center; }
   .sb-manifesto { height: 220vh; }
@@ -149,7 +163,8 @@
   .sb-ceu + .sb-abre { margin-top: 0; }
   .sb-ceu-fixo { position: relative; }
   .sb-ceu-fixo { animation: none; }
-  .sb-nuvem { display: none; }
+  .sb-nuvem, .sb-porta { display: none; }
+  .sb-raios, .sb-poeira span { animation: none; }
   .sb-abre h1 .m > span, .sb-abre-pe { animation: none; clip-path: none; transform: none; opacity: 1; }
   .sb-manifesto, .sb-metodo { height: auto; }
   .sb-manifesto-fixo, .sb-metodo-fixo { position: relative; height: auto; padding: 90px 0; }
