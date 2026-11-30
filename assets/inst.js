@@ -46,7 +46,7 @@
     quadro.style.setProperty('--c2', (cc + 30).toFixed(1) + '%');
     quadro.style.setProperty('--sat', (.35 + .65 * b).toFixed(3));
     // ato 3: o lapis some, passa uma luz e a casa ganha peso
-    quadro.style.setProperty('--lapis', (1 - suave(c) * .92).toFixed(3));
+    quadro.style.setProperty('--lapis', '1');
     quadro.style.setProperty('--luz', (-100 + c * 200).toFixed(1) + '%');
     quadro.style.setProperty('--luz-o', Math.sin(Math.PI * c).toFixed(3));
     quadro.style.setProperty('--peso', Math.max(b, c).toFixed(3));
@@ -56,7 +56,7 @@
     quadro.style.setProperty('--pv', b >= 1 ? (1 - seg(z, .45, .8)).toFixed(3) : '0');
     quadro.style.setProperty('--porta', (abre * 84).toFixed(2) + 'deg');
     quadro.style.setProperty('--abre', abre.toFixed(3));
-    quadro.style.setProperty('--zi', (1.35 - .35 * z).toFixed(3));
+    quadro.style.setProperty('--bv', seg(z, .7, 1).toFixed(3));
     var xl = OX + (L - OX) * s, xr = OX + (R - OX) * s, yt = OY + (T - OY) * s, yb = OY + (B - OY) * s;
     var pc = function (v) { return (Math.max(0, v) * 100).toFixed(2) + '%'; };
     dentro.style.clipPath = 'inset(' + pc(yt) + ' ' + pc(1 - xr) + ' ' + pc(1 - yb) + ' ' + pc(xl) + ')';
