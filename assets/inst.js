@@ -7,8 +7,8 @@
   var quadro = sec.querySelector('.inst-quadro'), dentro = sec.querySelector('.inst-dentro');
   var atos = [].slice.call(sec.querySelectorAll('.inst-ato')), trilha = [].slice.call(sec.querySelectorAll('.inst-trilha li'));
   var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // folha da porta, em fracao da foto (1536 x 1024)
-  var L = .4167, R = .5352, T = .4297, B = .8594, OX = .476, OY = .6445;
+  // folha da porta, em fracao da foto recortada (960 x 1200)
+  var L = .3714, R = .6314, T = .3326, B = .8354, OX = .5014, OY = .584;
   var lim = function (v) { return Math.max(0, Math.min(1, v)); };
   var seg = function (v, a, b) { return lim((v - a) / (b - a)); };
   var suave = function (x) { return x * x * (3 - 2 * x); };
@@ -51,7 +51,7 @@
     quadro.style.setProperty('--luz-o', Math.sin(Math.PI * c).toFixed(3));
     quadro.style.setProperty('--peso', Math.max(b, c).toFixed(3));
     // ato 4: a porta abre e a camera entra
-    var abre = suave(seg(d, 0, .38)), z = seg(d, .3, 1), s = (1.05 - .05 * suave(c)) * (1 + Math.pow(z, 2.2) * 11);
+    var abre = suave(seg(d, 0, .38)), z = seg(d, .3, 1), s = (1.05 - .05 * suave(c)) * (1 + Math.pow(z, 2.2) * 4.6);
     quadro.style.setProperty('--s', s.toFixed(4));
     quadro.style.setProperty('--pv', b >= 1 ? (1 - seg(z, .45, .8)).toFixed(3) : '0');
     quadro.style.setProperty('--porta', (abre * 84).toFixed(2) + 'deg');

@@ -41,30 +41,30 @@
 body.na-inst .cartao-flutua { opacity: 0 !important; pointer-events: none !important; }
 
 /* a cena: um quadro 3:2 com a casa; as camadas crescem a partir da porta */
-.inst-cena { display: grid; gap: 14px; }
-.inst-quadro { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #FBF9F5; box-shadow: 0 50px 90px -50px rgba(26, 25, 24, calc(.12 + var(--peso, 0) * .4)); }
-.inst-camada { position: absolute; inset: 0; transform-origin: 47.6% 64.45%; transform: scale(var(--s, 1)); will-change: transform; }
+.inst-cena { display: grid; gap: 14px; justify-self: center; width: min(100%, calc(74vh * .8)); width: min(100%, calc(74svh * .8)); }
+.inst-quadro { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #FBF9F5; box-shadow: 0 50px 90px -50px rgba(26, 25, 24, calc(.12 + var(--peso, 0) * .4)); }
+.inst-camada { position: absolute; inset: 0; transform-origin: 50.14% 58.4%; transform: scale(var(--s, 1)); will-change: transform; }
 .inst-camada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.inst-foto { filter: saturate(var(--sat, .35)); -webkit-mask-image: radial-gradient(ellipse at 47.6% 64.45%, #000 var(--c1, -30%), transparent var(--c2, 0%)); mask-image: radial-gradient(ellipse at 47.6% 64.45%, #000 var(--c1, -30%), transparent var(--c2, 0%)); }
+.inst-foto { filter: saturate(var(--sat, .35)); -webkit-mask-image: radial-gradient(ellipse at 50.14% 58.4%, #000 var(--c1, -30%), transparent var(--c2, 0%)); mask-image: radial-gradient(ellipse at 50.14% 58.4%, #000 var(--c1, -30%), transparent var(--c2, 0%)); }
 .inst-esboco { mix-blend-mode: multiply; opacity: calc(var(--lapis, 1) * .72); filter: sepia(.6); -webkit-mask-image: linear-gradient(100deg, #000 var(--e1, -30%), transparent var(--e2, 0%)); mask-image: linear-gradient(100deg, #000 var(--e1, -30%), transparent var(--e2, 0%)); }
-.inst-dentro { position: absolute; inset: 0; overflow: hidden; opacity: 0; clip-path: inset(43% 46.5% 14% 41.7%); }
+.inst-dentro { position: absolute; inset: 0; overflow: hidden; opacity: 0; clip-path: inset(33.26% 36.86% 16.46% 37.14%); }
 .inst-dentro img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zi, 1.35)); }
-.inst-folhas { perspective: 900px; perspective-origin: 47.6% 64.45%; }
-.inst-porta { position: absolute; left: 41.67%; top: 42.97%; width: 11.85%; height: 42.97%; overflow: hidden; opacity: var(--pv, 0); transform-origin: 0 50%; transform: rotateY(var(--porta, 0deg)); filter: brightness(calc(1 - var(--abre, 0) * .35)); }
-.inst-porta img { position: absolute; left: -351.6%; top: -100%; width: 843.9%; height: 232.7%; max-width: none; object-fit: cover; }
+.inst-folhas { perspective: 1100px; perspective-origin: 50.14% 58.4%; }
+.inst-porta { position: absolute; left: 37.14%; top: 33.26%; width: 26%; height: 50.28%; overflow: hidden; opacity: var(--pv, 0); transform-origin: 0 50%; transform: rotateY(var(--porta, 0deg)); filter: brightness(calc(1 - var(--abre, 0) * .35)); }
+.inst-porta img { position: absolute; left: -142.86%; top: -66.15%; width: 384.6%; height: 198.9%; max-width: none; object-fit: cover; }
 .inst-luz { position: absolute; inset: 0; pointer-events: none; opacity: var(--luz-o, 0); background: linear-gradient(105deg, transparent 38%, rgba(255, 246, 228, .55) 50%, transparent 62%); transform: translateX(var(--luz, -100%)); mix-blend-mode: soft-light; }
 .inst-legenda { display: flex; justify-content: space-between; margin: 0; font: 500 10px/1 var(--titulo); letter-spacing: .22em; text-transform: uppercase; color: var(--taupe); opacity: var(--leg, 1); }
 
 @media (max-width: 899px) {
   .inst { height: 480svh; }
-  .inst-fixo { align-items: start; padding-top: 86px; }
+  .inst-fixo { align-items: start; padding-top: 78px; }
   .inst-grade { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
   .inst-rot { align-self: flex-start; }
   .inst-txt { display: contents; }
   .inst-rot { order: 1; }
   .inst-intro { display: none; }
   .inst-atos { order: 2; }
-  .inst-cena { order: 3; width: 100%; gap: 10px; }
+  .inst-cena { order: 3; align-self: center; width: min(100%, calc(34svh * .8)); gap: 10px; }
   .inst-trilha { order: 4; }
   .inst-fim { order: 5; gap: 16px; }
   .inst-ato { gap: 10px; }
