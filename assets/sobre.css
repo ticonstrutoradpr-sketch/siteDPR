@@ -6,11 +6,27 @@
 .sb-rot { display: inline-flex; align-items: center; gap: 14px; font: 500 12px/1 var(--titulo); letter-spacing: .24em; text-transform: uppercase; color: var(--areia-escura); }
 .sb-rot::before { content: ''; width: 34px; height: 1px; background: var(--areia); }
 
-/* 1. abertura */
+/* 0. abertura no ceu: o quadro abre, o ceu se afasta, as nuvens passam pela camera e ela mergulha na porta (sobre.js) */
+.sb-ceu { position: relative; height: 400vh; height: 400svh; background: var(--marfim); }
+.sb-ceu-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.sb-ceu-quadro { position: absolute; inset: 0; overflow: hidden; background: #8fb2dc; clip-path: inset(calc(var(--qa, 1) * 7vh) calc(var(--qa, 1) * 4vw) round calc(var(--qa, 1) * 22px)); animation: sb-ceu-entra 1.8s cubic-bezier(.2, .7, .1, 1) .1s backwards; }
+@keyframes sb-ceu-entra { from { transform: translateY(16vh) rotate(5deg) scale(.92); opacity: 0; } }
+.sb-ceu-fundo { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; object-position: 8% 50%; filter: blur(22px); }
+.sb-ceu-cena { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; }
+.sb-ceu-img { display: block; width: 100%; height: 100%; }
+.sb-nuvem { position: absolute; height: auto; pointer-events: none; will-change: transform, opacity; }
+.sb-ceu-txt { position: absolute; left: 0; right: 0; bottom: clamp(30px, 6vh, 60px); opacity: var(--tx, 1); }
+.sb-ceu-txt .cont { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+.sb-ceu-txt .sb-rot, .sb-ceu-txt .sb-desce { color: var(--marfim); text-shadow: 0 1px 14px rgba(26, 25, 24, .35); }
+.sb-ceu-txt .sb-rot::before { background: var(--marfim); }
+.sb-ceu-txt .sb-desce i { background: rgba(244, 241, 236, .4); }
+.sb-ceu-txt .sb-desce i::after { background: var(--marfim); }
+.sb-ceu-veu { position: absolute; inset: 0; background: var(--marfim); opacity: var(--veu, 0); pointer-events: none; }
+
+/* 1. titulo: as animacoes esperam o mergulho terminar (.chegou pelo sobre.js) */
 .sb-abre { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; padding: calc(var(--topo) + 60px) 0 clamp(60px, 10vh, 110px); overflow: hidden; background: radial-gradient(ellipse at 70% 40%, #fbf9f5 0%, var(--marfim) 55%, var(--papel) 100%); }
-.sb-sol { position: absolute; right: -8vw; top: 50%; width: min(118vw, 1500px); aspect-ratio: 947 / 380; transform: translateY(calc(-58% + var(--sy, 0px) * .25)); pointer-events: none; }
-.sb-sol span { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(188, 156, 116, .75), rgba(188, 156, 116, .18)); -webkit-mask: url(/marca/dpr-arco.png) center / 100% 100% no-repeat; mask: url(/marca/dpr-arco.png) center / 100% 100% no-repeat; clip-path: inset(100% 0 0 0); animation: sb-nasce 2.2s cubic-bezier(.7, 0, .2, 1) .3s forwards; }
-@keyframes sb-nasce { to { clip-path: inset(0 0 0 0); } }
+.sb-ceu + .sb-abre { margin-top: -60vh; margin-top: -60svh; z-index: 1; }
+.sb-abre:not(.chegou) h1 .m > span, .sb-abre:not(.chegou) .sb-abre-pe { animation-play-state: paused; }
 .sb-abre .cont { position: relative; display: grid; gap: 34px; }
 .sb-abre h1 { max-width: 15ch; font-weight: 200; font-size: clamp(46px, 7.4vw, 118px); line-height: 1.02; letter-spacing: -.035em; color: var(--grafite); }
 .sb-abre h1 .m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
@@ -104,8 +120,8 @@
 .sb-fim-acoes { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; margin-top: 34px; }
 
 @media (max-width: 899px) {
+  .sb-ceu { height: 340vh; height: 340svh; }
   .sb-abre { align-items: center; }
-  .sb-sol { right: -40vw; width: 170vw; top: 38%; }
   .sb-manifesto { height: 220vh; }
   .sb-paineis { flex-direction: column; height: auto; }
   .sb-painel { flex: none; height: 120px; transition: height 1s var(--ease); }
@@ -121,7 +137,12 @@
   .sb-mat:nth-child(2) { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sb-sol span, .sb-abre h1 .m > span, .sb-abre-pe { animation: none; clip-path: none; transform: none; opacity: 1; }
+  .sb-ceu { height: auto; }
+  .sb-ceu + .sb-abre { margin-top: 0; }
+  .sb-ceu-fixo { position: relative; }
+  .sb-ceu-quadro { animation: none; clip-path: none; }
+  .sb-nuvem { display: none; }
+  .sb-abre h1 .m > span, .sb-abre-pe { animation: none; clip-path: none; transform: none; opacity: 1; }
   .sb-manifesto, .sb-metodo { height: auto; }
   .sb-manifesto-fixo, .sb-metodo-fixo { position: relative; height: auto; padding: 90px 0; }
   .sb-manifesto-txt span { color: var(--grafite); }

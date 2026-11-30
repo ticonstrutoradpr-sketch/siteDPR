@@ -10,6 +10,54 @@
   var yAntes = window.scrollY, pedido = false;
 
   function prog(sec) { var H = window.innerHeight; return limita(-sec.getBoundingClientRect().top / Math.max(1, sec.offsetHeight - H)); }
+
+  /* abertura no ceu (efeito da referencia danilodemarco.com, com o mergulho na porta da casa em vez do olho).
+     Tres tomadas: T0 de perto no engenheiro (1.5x) -> T1 cena inteira (o ceu se afasta, as nuvens passam pela camera)
+     -> T2 porta no centro a 26x. Quadro abre 0-.06, T0->T1 0-.38, T1->T2 .38-.8, veu marfim .6-.74;
+     o titulo (.sb-abre, margin-top -60svh) sobe por cima do fim do palco. Atras da cena, a mesma imagem desfocada
+     cobre o que sobra da tela (no celular a cena inteira nao enche a altura). */
+  var ceu = $('.sb-ceu'), cena = $('.sb-ceu-cena'), quadroCeu = $('.sb-ceu-quadro'), veu = $('.sb-ceu-veu'), ceuTxt = $('.sb-ceu-txt');
+  var nuvens = $$('.sb-nuvem');
+  var IMG_W = 1625, IMG_H = 968, CAIXA = [640, 10, 1265, 950]; /* engenheiro + bolha, em px da imagem */
+  var HOMEM = [.585, .2], PORTA = [.625, .715];
+  var suave = function (t) { return t * t * (3 - 2 * t); };
+  var faixa = function (p, a, b) { return limita((p - a) / (b - a)); };
+  var mistura = function (a, b, t) { return a + (b - a) * t; };
+  function cenaCeu() {
+    if (!ceu || !cena) return;
+    var W = window.innerWidth, H = window.innerHeight;
+    var cobre = Math.max(W / IMG_W, H / IMG_H);
+    var b = W > H ? cobre : Math.min(cobre, W * .92 / (CAIXA[2] - CAIXA[0]));
+    var iw = IMG_W * b, ih = IMG_H * b;
+    cena.style.width = iw + 'px'; cena.style.height = ih + 'px';
+    /* tomada = [escala, x e y do ponto na cena, x e y desse ponto na tela] */
+    var T0 = [1.5, HOMEM[0] * iw, HOMEM[1] * ih, W / 2, H * .42];
+    var T1 = [1, (CAIXA[0] + CAIXA[2]) / 2 * b, (CAIXA[1] + CAIXA[3]) / 2 * b, W / 2, H / 2];
+    if (W > H) T1[3] = Math.min(T1[1], Math.max(W - iw + T1[1], W / 2)); /* deitada: a imagem sempre cobre a largura */
+    var T2 = [26, PORTA[0] * iw, PORTA[1] * ih, W / 2, H / 2];
+    if (!calmo && ceu.getBoundingClientRect().bottom < 0) return;
+    var p = calmo ? .38 : prog(ceu), s, lx, ly, gx, gy;
+    if (p < .38) {
+      var t = suave(faixa(p, 0, .38));
+      s = T0[0] * Math.pow(T1[0] / T0[0], t);
+      lx = mistura(T0[1], T1[1], t); ly = mistura(T0[2], T1[2], t); gx = mistura(T0[3], T1[3], t); gy = mistura(T0[4], T1[4], t);
+    } else {
+      var m = faixa(p, .38, .8), k = suave(faixa(p, .38, .68));
+      s = Math.pow(T2[0], m * m);
+      lx = mistura(T1[1], T2[1], k); ly = mistura(T1[2], T2[2], k); gx = mistura(T1[3], T2[3], k); gy = mistura(T1[4], T2[4], k);
+    }
+    cena.style.transform = 'translate(' + (gx - s * lx).toFixed(1) + 'px,' + (gy - s * ly).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    if (calmo) return;
+    var c = suave(faixa(p, .02, .36));
+    nuvens.forEach(function (n) {
+      n.style.transform = 'translate(' + (n.dataset.dx * c * 60).toFixed(2) + '%,' + (n.dataset.dy * c * 60).toFixed(2) + '%) scale(' + (1 + 1.6 * c).toFixed(3) + ')';
+      n.style.opacity = (1 - suave(faixa(c, .35, 1))).toFixed(3);
+    });
+    quadroCeu.style.setProperty('--qa', (1 - suave(faixa(p, 0, .06))).toFixed(3));
+    ceuTxt.style.setProperty('--tx', (1 - faixa(p, .03, .12)).toFixed(3));
+    veu.style.setProperty('--veu', suave(faixa(p, .6, .74)).toFixed(3));
+  }
+
   function quadro() {
     pedido = false;
     var y = window.scrollY, H = window.innerHeight;
@@ -21,8 +69,9 @@
       else if (y > yAntes + 6) topo.classList.add('fora');
     }
     yAntes = y;
+    if (abre && abre.getBoundingClientRect().top < H * .8) abre.classList.add('chegou');
+    cenaCeu();
     if (calmo) return;
-    if (abre) abre.style.setProperty('--sy', Math.min(y, H) + 'px');
     if (man) {
       var p = prog(man), n = palavras.length;
       palavras.forEach(function (w, i) { w.classList.toggle('acesa', p * 1.15 > (i + 1) / n); });
