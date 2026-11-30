@@ -36,6 +36,8 @@
     sec.style.setProperty('--fim', fim.toFixed(3));
     sec.classList.toggle('inst-fim-on', fim > .5);
 
+    // (30/11/2026) sem o desenho da casa (ela pediu para tirar): so o texto anda com a rolagem
+    if (!quadro || !dentro) return;
     // ato 1: o esboco se traca da esquerda para a direita
     var e = a * 135 - 30;
     quadro.style.setProperty('--e1', e.toFixed(1) + '%');

@@ -3,7 +3,11 @@
    Entregamos: a porta se abre e a camera entra na casa. No fim, fatos e link para /sobre. */
 .inst { position: relative; height: 540vh; height: 540svh; background: var(--marfim); }
 .inst-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; overflow: hidden; }
-.inst-grade { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 5vw, 96px); align-items: center; }
+.inst-grade { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+/* (30/11/2026) sem o desenho da casa: o bloco e so tipografia, com os verbos gigantes */
+.inst-txt { max-width: 1040px; }
+.inst .inst-verbo { font-size: clamp(64px, 11vw, 176px); letter-spacing: -.05em; padding-bottom: .16em; }
+.inst .inst-ato p { font-size: clamp(16px, 1.3vw, 20px); max-width: 46ch; }
 .inst-txt { display: grid; gap: 26px; align-content: center; }
 .inst-rot { display: inline-flex; align-items: center; gap: 14px; margin: 0; font: 500 12px/1 var(--titulo); letter-spacing: .24em; text-transform: uppercase; color: var(--areia-escura); }
 .inst-rot::before { content: ''; width: 34px; height: 1px; background: var(--areia); }
@@ -70,7 +74,9 @@ body.na-inst .cartao-flutua { opacity: 0 !important; pointer-events: none !impor
   .inst-trilha { order: 4; }
   .inst-fim { order: 5; gap: 16px; }
   .inst-ato { gap: 10px; }
-  .inst-verbo { font-size: clamp(40px, 12vw, 56px); }
+  .inst .inst-verbo { font-size: clamp(44px, 15vw, 64px); }
+  .inst-intro { display: block; font-size: 15px; order: 1; }
+  .inst-fixo { align-items: center; padding-top: 0; }
   .inst-ato p { font-size: 14.5px; line-height: 1.55; }
   .inst-trilha { padding-top: 16px; }
   .inst-trilha { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 10px; }
