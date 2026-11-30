@@ -21,12 +21,14 @@
 <link rel="preload" as="image" href="/fotos/caucaia2/centro-comercial-900.webp" media="(max-width: 899px)">
 <link rel="preload" as="image" href="/fotos/caucaia2/centro-comercial.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="/assets/dpr.css">
+<link rel="stylesheet" href="/assets/inst.css">
 <script>document.documentElement.classList.add('js');</script>
 <!-- three.js para a casa 3D do menu (assets/casa3d.js, carregada so ao abrir o menu no computador) -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/dpr.js" defer></script>
 <script type="module" src="/assets/vitrine.js"></script>
 <script src="/assets/midia.js" defer></script>
+<script src="/assets/inst.js" defer></script>
 </head>
 <body>
 
@@ -326,6 +328,29 @@
   </div>
 
   <!-- voce ja tem o terreno? -->
+  <!-- sobre a DPR (institucional): frase que se acende com a rolagem, fatos, link para /sobre e fotos em camadas (assets/inst.js) -->
+  <section class="inst" id="sobre" aria-labelledby="titulo-inst">
+    <div class="inst-fixo">
+      <div class="cont inst-grade">
+        <div class="inst-txt">
+          <h2 id="titulo-inst" class="inst-rot">Sobre a DPR</h2>
+          <p class="inst-frase"><span>A</span> <span>DPR</span> <span>é</span> <span>uma</span> <span>construtora</span> <span>e</span> <span>incorporadora</span> <span>de</span> <span>Cotia</span> <span>e</span> <span>região.</span> <span>Projetamos,</span> <span>cuidamos</span> <span>do</span> <span>financiamento</span> <span>pela</span> <span>Caixa</span> <span>e</span> <span>construímos</span> <span>a</span> <span class="dourada">casa</span> <span>da</span> <span>sua</span> <span class="dourada">família,</span> <span>do</span> <span>primeiro</span> <span>desenho</span> <span>à</span> <span>entrega</span> <span>da</span> <span class="dourada">chave.</span></p>
+          <div class="inst-fatos">
+            <div class="inst-fato"><b>5</b><span>empreendimentos em Cotia, Itapevi e Itatinga</span></div>
+            <div class="inst-fato"><b>Faixas 1 e 2</b><span>do Minha Casa, Minha Vida</span></div>
+            <div class="inst-fato"><b>1 empresa</b><span>do projeto à entrega da chave</span></div>
+          </div>
+          <a class="botao botao-escuro inst-link" href="/sobre">Conheça a DPR</a>
+        </div>
+        <div class="inst-fotos" aria-hidden="true">
+          <figure class="inst-foto f1"><img src="/fotos/caucaia2/centro-comercial-900.webp" alt="" loading="lazy"><figcaption>Villaggio Caucaia II</figcaption></figure>
+          <figure class="inst-foto f2"><img src="/fotos/emp/caucaia1-casa.webp" alt="" loading="lazy"><figcaption>Villaggio Caucaia I</figcaption></figure>
+          <figure class="inst-foto f3"><img src="/fotos/obras/entregue-cozinha.webp" alt="" loading="lazy"><figcaption>Casa entregue</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- na midia: MIDIA numa pilula sobre a grade; ao rolar a pilula abre, as letras se multiplicam em fileiras 3D
        e os videos chegam do fundo (assets/midia.js). Videos provisorios: os da abertura, ate chegarem as materias. -->
   <section class="midia" id="na-midia" aria-labelledby="titulo-midia">
