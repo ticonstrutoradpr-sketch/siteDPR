@@ -1,5 +1,15 @@
 {
   "redirects": [
-    { "source": "/:pagina(.*)\\.html", "destination": "/", "permanent": false }
+    {
+      "source": "/:pagina(.*)\\.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/sobre",
+      "destination": "/sobre.html"
+    }
   ]
 }
