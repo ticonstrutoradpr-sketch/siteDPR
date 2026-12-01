@@ -14,9 +14,9 @@
 .cam-bolha { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform-origin: 50% 97%; }
 .cam-homem { position: absolute; left: 23.077%; top: .826%; width: 45.385%; height: auto; max-width: none; }
 .cam-nuvem { position: absolute; height: auto; max-width: none; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
-.cam-nuvem.n1 { right: -6vw; bottom: -6vh; width: 34vw; filter: blur(1.5px); }
-.cam-nuvem.n2 { right: 30vw; top: -2vh; width: 18vw; opacity: .9; filter: blur(1px); }
-.cam-nuvem.n3 { left: -8vw; bottom: -10vh; width: 40vw; opacity: .85; filter: blur(2px); }
+.cam-nuvem.n1 { right: -6vw; bottom: -6vh; width: 34vw; }
+.cam-nuvem.n2 { right: 30vw; top: -2vh; width: 18vw; opacity: .9; }
+.cam-nuvem.n3 { left: -8vw; bottom: -10vh; width: 40vw; opacity: .85; }
 
 /* veu marfim do lado do texto */
 .cam-veu { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(244, 241, 236, .94) 0%, rgba(244, 241, 236, .82) 30%, rgba(244, 241, 236, .35) 50%, rgba(244, 241, 236, 0) 62%); }
@@ -46,7 +46,7 @@
 .cam-cortina > div { position: absolute; top: -10%; bottom: -10%; width: 62%; }
 .cc-l { left: -2%; background: linear-gradient(90deg, #eef1f6 55%, rgba(238, 241, 246, .85) 75%, rgba(238, 241, 246, 0)); }
 .cc-r { right: -2%; background: linear-gradient(270deg, #f3ece4 55%, rgba(243, 236, 228, .85) 75%, rgba(243, 236, 228, 0)); }
-.cam-cortina img { position: absolute; height: auto; max-width: none; filter: blur(3px); -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+.cam-cortina img { position: absolute; height: auto; max-width: none; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
 .cc-l .cc1 { width: 120%; left: -10%; top: 40%; }
 .cc-l .cc2 { width: 90%; right: -20%; top: 4%; }
 .cc-r .cc1 { width: 110%; left: -25%; top: 30%; }
