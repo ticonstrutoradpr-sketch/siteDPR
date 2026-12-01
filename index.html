@@ -21,14 +21,14 @@
 <link rel="preload" as="image" href="/fotos/caucaia2/centro-comercial-900.webp" media="(max-width: 899px)">
 <link rel="preload" as="image" href="/fotos/caucaia2/centro-comercial.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="/assets/dpr.css">
-<link rel="stylesheet" href="/assets/inst.css">
+<link rel="stylesheet" href="/assets/camadas.css">
 <script>document.documentElement.classList.add('js');</script>
 <!-- three.js para a casa 3D do menu (assets/casa3d.js, carregada so ao abrir o menu no computador) -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="/assets/dpr.js" defer></script>
 <script type="module" src="/assets/vitrine.js"></script>
 <script src="/assets/midia.js" defer></script>
-<script src="/assets/inst.js" defer></script>
+<script src="/assets/camadas.js" defer></script>
 </head>
 <body>
 
@@ -301,29 +301,30 @@
   </div>
 
   <!-- voce ja tem o terreno? -->
-  <!-- sobre a DPR (institucional): 4 atos com a rolagem; o desenho da casa se traca, ganha cor, vira foto e a porta se abre (assets/inst.js) -->
-  <section class="inst" id="sobre" aria-labelledby="titulo-inst">
-    <div class="inst-fixo">
-      <div class="cont inst-grade">
-        <div class="inst-txt">
-          <h2 id="titulo-inst" class="inst-rot">Sobre a DPR</h2>
-          <p class="inst-intro">Construtora e incorporadora de Cotia e região. Uma só empresa, do primeiro desenho à entrega da chave.</p>
-          <div class="inst-atos">
-            <div class="inst-ato agora"><h3 class="inst-verbo">Desenhamos.</h3><p>Cada casa começa no papel: o terreno, a planta e cada detalhe pensados para a rotina da sua família.</p></div>
-            <div class="inst-ato"><h3 class="inst-verbo">Financiamos.</h3><p>Cuidamos da aprovação pela Caixa no Minha Casa, Minha Vida, faixas 1 e 2, e explicamos cada passo.</p></div>
-            <div class="inst-ato"><h3 class="inst-verbo">Construímos.</h3><p>Quem projeta é quem constrói: 5 empreendimentos em Cotia, Itapevi e Itatinga, com a mesma equipe do início ao fim.</p></div>
-            <div class="inst-ato"><h3 class="inst-verbo">Entregamos.</h3><p>A chave na sua mão. Daqui para frente, a casa é da sua família.</p></div>
-          </div>
-          <ol class="inst-trilha"><li>Projeto</li><li>Financiamento</li><li>Obra</li><li>Chave</li></ol>
-          <div class="inst-fim">
-            <div class="inst-fatos">
-              <div class="inst-fato"><b>5</b><span>empreendimentos em Cotia, Itapevi e Itatinga</span></div>
-              <div class="inst-fato"><b>Faixas 1 e 2</b><span>do Minha Casa, Minha Vida</span></div>
-              <div class="inst-fato"><b>1 empresa</b><span>do projeto à entrega da chave</span></div>
-            </div>
-            <a class="botao botao-escuro inst-link" href="/sobre">Conheça a DPR</a>
-          </div>
+  <!-- sobre a DPR: a imagem do engenheiro na bolha em camadas (ceu, figura, nuvens) que andam em velocidades
+       diferentes ao rolar e seguem o mouse; a figura flutua; sem zoom (assets/camadas.css e camadas.js).
+       O mesmo bloco abre a pagina /sobre. O bloco antigo (inst.css, inst.js) ficou no repositorio sem uso. -->
+  <section class="cam" id="sobre" aria-labelledby="titulo-cam">
+    <div class="cam-fixo">
+      <div class="cam-c" data-z=".25" aria-hidden="true"><img class="cam-ceu" src="/fotos/sobre/ceu-limpo.webp" alt="" loading="lazy"></div>
+      <div class="cam-c" data-z=".6"><div class="cam-bob"><img class="cam-fig" src="/fotos/sobre/figura.webp" width="650" height="968" loading="lazy" alt="Engenheiro da DPR lendo a planta sentado sobre uma bolha de vidro com uma casa pronta dentro"></div></div>
+      <div class="cam-c" data-z="1.3" aria-hidden="true">
+        <img class="cam-nuvem n1" src="/fotos/sobre/nuvem-dir.webp" alt="" loading="lazy">
+        <img class="cam-nuvem n2" src="/fotos/sobre/nuvem-topo.webp" alt="" loading="lazy">
+        <img class="cam-nuvem n3" src="/fotos/sobre/nuvem-esq.webp" alt="" loading="lazy">
+      </div>
+      <div class="cam-veu" aria-hidden="true"></div>
+      <div class="cont cam-txt">
+        <h2 id="titulo-cam" class="cam-rot">Sobre a DPR</h2>
+        <p class="cam-titulo">Construímos o lugar onde a <em>vida acontece.</em></p>
+        <p class="cam-intro">Construtora e incorporadora de Cotia e região. Uma só empresa, do primeiro desenho à entrega da chave.</p>
+        <ol class="cam-trilha"><li>Projeto</li><li>Financiamento</li><li>Obra</li><li>Chave</li></ol>
+        <div class="cam-fatos">
+          <div class="cam-fato"><b>5</b><span>empreendimentos em Cotia, Itapevi e Itatinga</span></div>
+          <div class="cam-fato"><b>Faixas 1 e 2</b><span>do Minha Casa, Minha Vida</span></div>
+          <div class="cam-fato"><b>1 empresa</b><span>do projeto à entrega da chave</span></div>
         </div>
+        <a class="botao botao-escuro cam-link" href="/sobre">Conheça a DPR</a>
       </div>
     </div>
   </section>

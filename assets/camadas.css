@@ -1,0 +1,71 @@
+/* Sobre a DPR em camadas (home e /sobre): a imagem do engenheiro na bolha separada em ceu, figura e nuvens.
+   Ao rolar cada camada anda numa velocidade (profundidade), a figura flutua sozinha e no computador as camadas
+   seguem o mouse. Sem zoom: a imagem fica sempre nitida. Texto a esquerda sobre um veu marfim. (camadas.js) */
+
+.cam { position: relative; height: 210vh; height: 210svh; background: var(--marfim); }
+.cam-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+/* camadas: o JS move o embrulho (.cam-c), a animacao propria fica no filho */
+.cam-c { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.cam-ceu { position: absolute; left: -4%; top: -8%; width: 108%; height: 116%; max-width: none; object-fit: cover; object-position: 64% 50%; }
+.cam-bob { position: absolute; inset: 0; animation: cam-flutua 7s ease-in-out infinite; }
+@keyframes cam-flutua { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(.6deg); } }
+.cam-fig { position: absolute; right: max(3vw, (100vw - var(--largura)) / 2 - 2vw); bottom: -4vh; height: min(98vh, 1020px); height: min(98svh, 1020px); width: auto; max-width: none; filter: drop-shadow(0 30px 40px rgba(60, 40, 20, .18)); }
+.cam-nuvem { position: absolute; height: auto; max-width: none; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+.cam-nuvem.n1 { right: -6vw; bottom: -6vh; width: 34vw; filter: blur(1.5px); }
+.cam-nuvem.n2 { right: 30vw; top: -2vh; width: 18vw; opacity: .9; filter: blur(1px); }
+.cam-nuvem.n3 { left: -8vw; bottom: -10vh; width: 40vw; opacity: .85; filter: blur(2px); }
+
+/* veu marfim do lado do texto */
+.cam-veu { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(244, 241, 236, .94) 0%, rgba(244, 241, 236, .82) 30%, rgba(244, 241, 236, .35) 50%, rgba(244, 241, 236, 0) 62%); }
+
+/* texto */
+.cam-txt { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-top: var(--topo); }
+.cam-txt > * { max-width: min(46%, 560px); margin: 0; }
+.cam-rot { display: inline-flex; align-items: center; gap: 14px; font: 500 12px/1 var(--titulo); letter-spacing: .24em; text-transform: uppercase; color: var(--areia-escura); }
+.cam-rot::before { content: ''; width: 34px; height: 1px; background: var(--areia); }
+.cam-titulo { font: 200 clamp(38px, 4.4vw, 78px)/1.04 var(--titulo); letter-spacing: -.035em; color: var(--grafite); }
+.cam-titulo em { font-style: italic; color: var(--areia-escura); }
+.cam-intro { color: var(--taupe); max-width: min(42%, 500px); }
+.cam-trilha { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font: 500 12px/1 var(--titulo); letter-spacing: .2em; text-transform: uppercase; color: var(--grafite); }
+.cam-trilha li { display: inline-flex; align-items: center; gap: 10px; }
+.cam-trilha li + li::before { content: ''; width: 18px; height: 1px; background: var(--areia); margin-right: 12px; }
+.cam-fatos { display: flex; gap: 28px; padding-top: 18px; border-top: 1px solid rgba(26, 25, 24, .12); }
+.cam-fato { display: grid; gap: 4px; max-width: 170px; }
+.cam-fato b { font: 300 clamp(20px, 1.8vw, 28px)/1.1 var(--titulo); color: var(--grafite); }
+.cam-fato span { font-size: 13px; line-height: 1.35; color: var(--taupe); }
+.cam-link { align-self: flex-start; }
+
+/* entrada do texto, item a item, quando a secao aparece */
+.cam-txt > * { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * .09s); }
+.cam.visivel .cam-txt > * { opacity: 1; transform: none; }
+
+/* a abertura da pagina /sobre usa h1 no titulo */
+.cam-abertura .cam-titulo { font-size: clamp(42px, 5vw, 92px); }
+
+@media (max-width: 899px) {
+  .cam { height: 170vh; height: 170svh; }
+  .cam-ceu { object-position: 58% 40%; }
+  .cam-fig { right: 0; left: 0; margin: 0 auto; top: calc(var(--topo) + 1vh); bottom: auto; height: 46vh; height: 46svh; }
+  .cam-nuvem.n1 { width: 56vw; right: -34vw; bottom: 40vh; opacity: .85; }
+  .cam-nuvem.n2 { width: 40vw; right: auto; left: -8vw; top: 6vh; }
+  .cam-nuvem.n3 { display: none; }
+  .cam-veu { background: linear-gradient(0deg, rgba(244, 241, 236, .98) 0%, rgba(244, 241, 236, .94) 42%, rgba(244, 241, 236, .5) 54%, rgba(244, 241, 236, 0) 64%); }
+  .cam-txt { justify-content: flex-end; gap: 14px; padding: 0 0 clamp(26px, 5vh, 48px); }
+  .cam-txt > *, .cam-intro { max-width: none; }
+  .cam-titulo { font-size: clamp(30px, 8.6vw, 40px); }
+  .cam-abertura .cam-titulo { font-size: clamp(32px, 9vw, 44px); }
+  .cam-intro { font-size: 15px; line-height: 1.5; }
+  .cam-trilha { display: none; }
+  .cam-fatos { display: grid; grid-template-columns: .7fr 1.15fr 1fr; gap: 12px; padding-top: 12px; }
+  .cam-fato b { font-size: 16px; white-space: nowrap; }
+  .cam-fato span { font-size: 11.5px; }
+  .cam-link { min-height: 44px; padding: 8px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cam { height: auto; }
+  .cam-fixo { position: relative; }
+  .cam-bob { animation: none; }
+  .cam-txt > * { opacity: 1; transform: none; transition: none; }
+}
+body.na-cam .cartao-flutua { opacity: 0 !important; pointer-events: none !important; }

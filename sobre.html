@@ -20,7 +20,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&display=swap">
 <link rel="stylesheet" href="/assets/dpr.css">
 <link rel="stylesheet" href="/assets/sobre.css">
+<link rel="stylesheet" href="/assets/camadas.css">
 <script src="/assets/sobre.js" defer></script>
+<script src="/assets/camadas.js" defer></script>
 <script>document.documentElement.classList.add('js');</script>
 <!-- three.js para a casa 3D do menu (assets/casa3d.js, carregada so ao abrir o menu no computador) -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -114,47 +116,24 @@
 
 <main class="sb">
 
-  <!-- abertura no ceu (como danilodemarco.com): titulo no marfim, ceu num painel embaixo, a bolha inteira e o
-       engenheiro recortado saindo do painel; ao rolar o painel abre, as nuvens passam, a camera se aproxima da casa
-       e mergulha na porta da casa ate a tela ficar da cor da porta, onde entra o titulo -->
-  <section class="sb-ceu" id="inicio" aria-labelledby="sb-titulo">
-    <div class="sb-ceu-fixo">
-      <div class="sb-ceu-cabeca">
-        <div class="cont">
-          <p class="sb-ceu-titulo" aria-hidden="true"><span>Sobre</span> <span>a DPR</span></p>
-          <ul class="sb-ceu-lista" aria-hidden="true"><li>Projeto</li><li>Financiamento</li><li>Obra</li><li>Chave na mão</li></ul>
-        </div>
+  <!-- abertura: o mesmo bloco "Sobre a DPR" da home, a imagem do engenheiro na bolha em camadas (ceu, figura,
+       nuvens) com profundidade ao rolar e ao mover o mouse (assets/camadas.css e camadas.js) -->
+  <section class="cam cam-abertura" id="inicio" aria-labelledby="sb-titulo">
+    <div class="cam-fixo">
+      <div class="cam-c" data-z=".25" aria-hidden="true"><img class="cam-ceu" src="/fotos/sobre/ceu-limpo.webp" alt="" fetchpriority="high"></div>
+      <div class="cam-c" data-z=".6"><div class="cam-bob"><img class="cam-fig" src="/fotos/sobre/figura.webp" width="650" height="968" fetchpriority="high" alt="Engenheiro da DPR lendo a planta sentado sobre uma bolha de vidro com uma casa pronta dentro"></div></div>
+      <div class="cam-c" data-z="1.3" aria-hidden="true">
+        <img class="cam-nuvem n1" src="/fotos/sobre/nuvem-dir.webp" alt="">
+        <img class="cam-nuvem n2" src="/fotos/sobre/nuvem-topo.webp" alt="">
+        <img class="cam-nuvem n3" src="/fotos/sobre/nuvem-esq.webp" alt="">
       </div>
-      <div class="sb-ceu-quadro">
-        <img class="sb-ceu-fundo" src="/fotos/sobre/ceu-largo.webp" alt="" aria-hidden="true">
-        <div class="sb-ceu-cena">
-          <img class="sb-ceu-img" src="/fotos/sobre/ceu-largo.webp" width="2425" height="968" fetchpriority="high" alt="Engenheiro lendo a planta sentado sobre uma bolha de vidro com uma casa pronta dentro, no céu do fim de tarde">
-          <img class="sb-ceu-hd" src="/fotos/sobre/casa-hd.webp" alt="" aria-hidden="true" style="left: 45.361%; top: 45.455%; width: 20.619%">
-          <img class="sb-nuvem" src="/fotos/sobre/nuvem-esq.webp" alt="" aria-hidden="true" data-dx="-1" data-dy=".25" style="left: 16.495%; top: 55.785%; width: 26.392%">
-          <img class="sb-nuvem" src="/fotos/sobre/nuvem-dir.webp" alt="" aria-hidden="true" data-dx="1" data-dy=".15" style="left: 68.660%; top: 53.719%; width: 14.845%">
-          <img class="sb-nuvem" src="/fotos/sobre/nuvem-topo.webp" alt="" aria-hidden="true" data-dx="-.8" data-dy="-.8" style="left: 16.495%; top: 0; width: 14.021%">
-        </div>
-      </div>
-      <div class="sb-ceu-cena sb-ceu-recorte" aria-hidden="true">
-        <img class="sb-ceu-homem" src="/fotos/sobre/homem.webp" alt="" style="left: 48.660%; top: .826%; width: 12.165%">
-      </div>
-      <div class="sb-ceu-txt">
-        <div class="cont">
-          <span class="sb-desce" aria-hidden="true"><i></i>Role</span>
-        </div>
-      </div>
-      <!-- no fim do mergulho (enquanto a foto ainda esta nitida) a tela dissolve na cor da porta -->
-      <div class="sb-porta-cor" aria-hidden="true"></div>
-      <!-- quadro final: titulo claro sobre a cor da porta -->
-      <div class="sb-abre">
-        <div class="cont">
-      <span class="sb-rot">Sobre a DPR</span>
-      <h1 id="sb-titulo"><span class="m"><span style="--i:0">Construímos</span></span> <span class="m"><span style="--i:1">o</span></span> <span class="m"><span style="--i:2">lugar</span></span> <span class="m"><span style="--i:3">onde</span></span> <span class="m"><span style="--i:4">a</span></span> <span class="m"><span style="--i:5">vida</span></span> <span class="m"><span style="--i:6"><em>acontece.</em></span></span></h1>
-      <div class="sb-abre-pe">
-        <p>Construtora e incorporadora em Cotia e região. Do primeiro desenho à entrega das chaves, cada escolha é feita pensando em quem vai morar.</p>
+      <div class="cam-veu" aria-hidden="true"></div>
+      <div class="cont cam-txt">
+        <span class="cam-rot">Sobre a DPR</span>
+        <h1 id="sb-titulo" class="cam-titulo">Construímos o lugar onde a <em>vida acontece.</em></h1>
+        <p class="cam-intro">Construtora e incorporadora em Cotia e região. Do primeiro desenho à entrega das chaves, cada escolha é feita pensando em quem vai morar.</p>
+        <ol class="cam-trilha"><li>Projeto</li><li>Financiamento</li><li>Obra</li><li>Chave</li></ol>
         <span class="sb-desce" aria-hidden="true"><i></i>Role</span>
-      </div>
-        </div>
       </div>
     </div>
   </section>
