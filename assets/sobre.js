@@ -15,21 +15,32 @@
      T0 (inicio): titulo no marfim, o ceu num painel que comeca no topo da bolha, a bolha inteira e o engenheiro
      recortado (.sb-ceu-recorte, mesma transformacao da cena) saindo do painel por cima do marfim.
      0-.25 o painel abre ate a tela e a camera vai para T1 (cena cobrindo a tela); as nuvens passam pela camera;
-     .3-.55 a camera chega na porta (78% da altura da tela, no centro); .48-.52 a porta desenhada (.sb-porta)
-     assume o lugar da porta da foto; .53-.68 ela abre para dentro e a luz vaza; .62-.82 a camera atravessa (7x);
-     .68-.78 a luz dourada (.sb-ceu-veu) cobre a tela; .72-.8 "Pode entrar."; o titulo (.sb-abre,
-     margin-top -60svh) sobe por cima do fim do palco. Coordenadas em px de ceu-largo.webp (2425x968 = a foto
-     original de 1625 px com 400 px de ceu espelhado de cada lado). */
-  var ceu = $('.sb-ceu'), cenas = $$('.sb-ceu-cena'), quadroCeu = $('.sb-ceu-quadro'), veu = $('.sb-ceu-veu'), ceuTxt = $('.sb-ceu-txt');
-  var recorte = $('.sb-ceu-recorte'), cabeca = $('.sb-ceu-cabeca'), nuvens = $$('.sb-nuvem');
+     .3-.52 a camera se aproxima da casa (T2, no centro, sem passar de 1.9x a foto, para continuar nitida);
+     .52-.74 a foto se recorta num arco (curva da marca) que encolhe e vai para o lado do titulo, com a porta no
+     centro do arco (T3); .7-.78 o titulo (.sb-abre) entra e um fio areia contorna o arco; depois a foto respira
+     devagar dentro do arco. Coordenadas em px de ceu-largo.webp (2425x968 = a foto original de 1625 px com
+     400 px de ceu espelhado de cada lado). */
+  var ceu = $('.sb-ceu'), cenas = $$('.sb-ceu-cena'), quadroCeu = $('.sb-ceu-quadro'), ceuTxt = $('.sb-ceu-txt');
+  var recorte = $('.sb-ceu-recorte'), cabeca = $('.sb-ceu-cabeca'), nuvens = $$('.sb-nuvem'), fio = $('.sb-arco-fio');
+  var abreCont = $('.sb-abre .cont'), abreH1 = $('.sb-abre h1'), abrePe = $('.sb-abre-pe');
   var IMG_W = 2425, IMG_H = 968;
   var BOLHA_X = 1352, CAPACETE_Y = 10, BOLHA_TOPO_Y = 318, CAIXA_W = 625, CAIXA_H = 930, CAIXA_CY = 475; /* engenheiro + bolha */
-  var PORTA = [1390, 632, 53, 128]; /* x, y, largura e altura da porta na foto */
-  var porta = $('.sb-porta'), entrar = $('.sb-entrar'), poeira = $('.sb-poeira');
-  if (poeira && !calmo) for (var q = 0; q < 34; q++) {
-    var po = document.createElement('span');
-    po.style.cssText = '--x:' + (8 + Math.random() * 84).toFixed(1) + '%;--y:' + (20 + Math.random() * 70).toFixed(1) + '%;--t:' + (2 + Math.random() * 4).toFixed(1) + 'px;--d:' + (4 + Math.random() * 5).toFixed(1) + 's;--a:-' + (Math.random() * 8).toFixed(1) + 's;--dx:' + (Math.random() * 60 - 30).toFixed(0) + 'px';
-    poeira.appendChild(po);
+  var CASA = [1345, 627, 300], PORTA = [1416, 696]; /* centro e altura da casa; centro da porta */
+  /* onde fica o arco no quadro final: a direita do titulo (deitada) ou acima dele (em pe) */
+  function arco(W, H) {
+    var c = abreCont.getBoundingClientRect(), w, h, l, t;
+    if (W > H) {
+      var txt = Math.max(abreH1.getBoundingClientRect().right, abrePe.getBoundingClientRect().right);
+      var topoD = (topo ? topo.offsetHeight : 76) + 24;
+      h = Math.min(H * .72, c.bottom - topoD); w = h * .66; /* base do arco alinhada com a base do texto */
+      if (c.right - w < txt + 56) { w = Math.max(160, c.right - txt - 56); h = Math.min(h, w / .66); }
+      l = c.right - w; t = c.bottom - h;
+    } else {
+      var topoH = topo ? topo.offsetHeight : 68;
+      t = topoH + 18; h = Math.max(120, c.top - 26 - t); w = Math.min(h * .68, W * .7);
+      l = (W - w) / 2;
+    }
+    return { l: l, t: t, w: w, h: h };
   }
   var suave = function (t) { return t * t * (3 - 2 * t); };
   var faixa = function (p, a, b) { return limita((p - a) / (b - a)); };
@@ -51,32 +62,31 @@
       gy1 = Math.min(ly1 * s1, Math.max(H - (ih - ly1) * s1, gy1));
     }
     var T1 = [s1, lx1, ly1, gx1, gy1];
-    var sPorta = H * .78 / (PORTA[3] * b); /* escala em que a porta tem 78% da altura da tela */
-    var T2 = [Math.max(sPorta, s1 * 2), (PORTA[0] + PORTA[2] / 2) * b, (PORTA[1] + PORTA[3] / 2) * b, W / 2, H / 2];
+    /* T2: a casa no centro, grande mas sem passar de 1.9x a foto (continua nitida) */
+    var T2 = [Math.max(s1, Math.min(H * .6 / (CASA[2] * b), 1.9 / b)), CASA[0] * b, CASA[1] * b, W / 2, H / 2];
+    /* T3: a porta no meio do arco e a casa em ~62% da altura dele (o telhado aparece, a bota do engenheiro nao) */
+    var A = arco(W, H);
+    var T3 = [A.h * .62 / (CASA[2] * b), PORTA[0] * b, PORTA[1] * b, A.l + A.w / 2, A.t + A.h * .5];
     var painel = topo0 + (BOLHA_TOPO_Y - CAPACETE_Y) * b; /* o painel comeca no topo da bolha */
     if (!calmo && ceu.getBoundingClientRect().bottom < 0) return;
-    var p = calmo ? 0 : prog(ceu), s, lx, ly, gx, gy;
-    if (p < .3) {
-      var t = suave(faixa(p, 0, .25));
-      s = T0[0] * Math.pow(T1[0] / T0[0], t);
-      lx = mistura(T0[1], T1[1], t); ly = mistura(T0[2], T1[2], t); gx = mistura(T0[3], T1[3], t); gy = mistura(T0[4], T1[4], t);
-    } else {
-      var m = faixa(p, .3, .55), k = suave(faixa(p, .3, .5)), e = faixa(p, .62, .82);
-      s = T1[0] * Math.pow(T2[0] / T1[0], suave(m)) * Math.pow(7, e * e);
-      lx = mistura(T1[1], T2[1], k); ly = mistura(T1[2], T2[2], k); gx = mistura(T1[3], T2[3], k); gy = mistura(T1[4], T2[4], k);
-    }
-    var tx = gx - s * lx, ty = gy - s * ly;
-    var tr = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    var p = calmo ? 1 : prog(ceu), s, lx, ly, gx, gy, de, para, t;
+    if (p < .3) { de = T0; para = T1; t = suave(faixa(p, 0, .25)); }
+    else if (p < .52) { de = T1; para = T2; t = suave(faixa(p, .3, .52)); }
+    else { de = T2; para = T3; t = suave(faixa(p, .52, .74)); }
+    s = de[0] * Math.pow(para[0] / de[0], t) * (1 + .06 * suave(faixa(p, .74, 1))); /* no fim a foto respira */
+    lx = mistura(de[1], para[1], t); ly = mistura(de[2], para[2], t); gx = mistura(de[3], para[3], t); gy = mistura(de[4], para[4], t);
+    var tr = 'translate(' + (gx - s * lx).toFixed(1) + 'px,' + (gy - s * ly).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
     cenas.forEach(function (c) { c.style.transform = tr; });
-    if (porta && !calmo) {
-      var pw = PORTA[2] * b * s, ph = PORTA[3] * b * s;
-      porta.style.left = (tx + PORTA[0] * b * s).toFixed(1) + 'px'; porta.style.top = (ty + PORTA[1] * b * s).toFixed(1) + 'px';
-      porta.style.width = pw.toFixed(1) + 'px'; porta.style.height = ph.toFixed(1) + 'px';
-      porta.style.setProperty('--pp', (pw * 3).toFixed(0) + 'px');
-      porta.style.setProperty('--po', faixa(p, .48, .52).toFixed(3));
-      porta.style.setProperty('--ab', suave(faixa(p, .53, .68)).toFixed(3));
-    }
-    quadroCeu.style.setProperty('--qt', (painel * (1 - suave(faixa(p, 0, .25)))).toFixed(1) + 'px');
+    /* recorte: painel que abre (inicio) e depois o arco */
+    var r = suave(faixa(p, .52, .74)), raio = A.w / 2 * r;
+    var cT = r ? A.t * r : painel * (1 - suave(faixa(p, 0, .25)));
+    quadroCeu.style.clipPath = 'inset(' + cT.toFixed(1) + 'px ' + ((W - A.l - A.w) * r).toFixed(1) + 'px ' + ((H - A.t - A.h) * r).toFixed(1) + 'px ' + (A.l * r).toFixed(1) + 'px round ' + raio.toFixed(1) + 'px ' + raio.toFixed(1) + 'px 0 0)';
+    fio.style.left = (A.l + 18).toFixed(1) + 'px'; fio.style.top = (A.t - 18).toFixed(1) + 'px';
+    fio.style.width = A.w.toFixed(1) + 'px'; fio.style.height = A.h.toFixed(1) + 'px';
+    fio.style.borderRadius = (A.w / 2).toFixed(1) + 'px ' + (A.w / 2).toFixed(1) + 'px 0 0';
+    fio.style.setProperty('--fio', faixa(p, .72, .8).toFixed(3));
+    abre.style.setProperty('--ti', faixa(p, .7, .78).toFixed(3));
+    if (p > .72) abre.classList.add('chegou');
     if (calmo) return;
     var c = suave(faixa(p, .04, .34));
     nuvens.forEach(function (n) {
@@ -86,8 +96,6 @@
     recorte.style.setProperty('--rc', (1 - faixa(p, .26, .32)).toFixed(3));
     cabeca.style.setProperty('--cab', (1 - faixa(p, 0, .14)).toFixed(3));
     ceuTxt.style.setProperty('--tx', (1 - faixa(p, .03, .12)).toFixed(3));
-    veu.style.setProperty('--veu', suave(faixa(p, .68, .78)).toFixed(3));
-    if (entrar) entrar.style.setProperty('--en', suave(faixa(p, .72, .8)).toFixed(3));
   }
 
   function quadro() {
@@ -101,7 +109,6 @@
       else if (y > yAntes + 6) topo.classList.add('fora');
     }
     yAntes = y;
-    if (abre && abre.getBoundingClientRect().top < H * .8) abre.classList.add('chegou');
     cenaCeu();
     if (calmo) return;
     if (man) {
