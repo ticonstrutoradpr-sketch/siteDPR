@@ -8,13 +8,15 @@
   var fino = window.matchMedia('(pointer: fine)').matches;
   var mx = 0, my = 0, alvoX = 0, alvoY = 0, pedido = false;
 
-  /* o texto entra item a item quando a secao aparece */
+  /* entrada (camadas.css): quando o alto da secao passa de 60% da tela, as nuvens abrem, a bolha nasce,
+     o engenheiro pousa e o texto sobe. Uma vez so. */
   secs.forEach(function (s) {
     [].forEach.call(s.querySelectorAll('.cam-txt > *'), function (el, i) { el.style.setProperty('--i', i); });
-    if (calmo || !('IntersectionObserver' in window)) { s.classList.add('visivel'); return; }
+    var entra = function () { s.classList.add('visivel', 'entrou'); };
+    if (calmo || !('IntersectionObserver' in window)) { entra(); return; }
     new IntersectionObserver(function (es, ob) {
-      es.forEach(function (e) { if (e.isIntersecting) { s.classList.add('visivel'); ob.disconnect(); } });
-    }, { threshold: .25 }).observe(s);
+      es.forEach(function (e) { if (e.isIntersecting) { entra(); ob.disconnect(); } });
+    }, { rootMargin: '0px 0px -40% 0px' }).observe(s);
   });
 
   function quadro() {

@@ -10,7 +10,9 @@
 .cam-ceu { position: absolute; left: -4%; top: -8%; width: 108%; height: 116%; max-width: none; object-fit: cover; object-position: 64% 50%; }
 .cam-bob { position: absolute; inset: 0; animation: cam-flutua 7s ease-in-out infinite; }
 @keyframes cam-flutua { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(.6deg); } }
-.cam-fig { position: absolute; right: max(3vw, (100vw - var(--largura)) / 2 - 2vw); bottom: -4vh; height: min(98vh, 1020px); height: min(98svh, 1020px); width: auto; max-width: none; filter: drop-shadow(0 30px 40px rgba(60, 40, 20, .18)); }
+.cam-fig { position: absolute; right: max(3vw, (100vw - var(--largura)) / 2 - 2vw); bottom: -4vh; height: min(98vh, 1020px); height: min(98svh, 1020px); aspect-ratio: 650 / 968; filter: drop-shadow(0 30px 40px rgba(60, 40, 20, .18)); }
+.cam-bolha { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform-origin: 50% 97%; }
+.cam-homem { position: absolute; left: 23.077%; top: .826%; width: 45.385%; height: auto; max-width: none; }
 .cam-nuvem { position: absolute; height: auto; max-width: none; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
 .cam-nuvem.n1 { right: -6vw; bottom: -6vh; width: 34vw; filter: blur(1.5px); }
 .cam-nuvem.n2 { right: 30vw; top: -2vh; width: 18vw; opacity: .9; filter: blur(1px); }
@@ -36,9 +38,38 @@
 .cam-fato span { font-size: 13px; line-height: 1.35; color: var(--taupe); }
 .cam-link { align-self: flex-start; }
 
-/* entrada do texto, item a item, quando a secao aparece */
-.cam-txt > * { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * .09s); }
-.cam.visivel .cam-txt > * { opacity: 1; transform: none; }
+/* ENTRADA (camadas.js poe .entrou quando a secao chega): as nuvens se abrem como cortina, o ceu se afasta,
+   a bolha nasce da gotinha com balanco elastico, o engenheiro desce e pousa (a bolha amassa de leve) e o texto
+   sobe item a item. Antes disso, so com JS: tudo escondido. */
+.cam-cortina { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; visibility: hidden; }
+.js .cam:not(.entrou) .cam-cortina, .cam.entrou .cam-cortina { visibility: visible; }
+.cam-cortina > div { position: absolute; top: -10%; bottom: -10%; width: 62%; }
+.cc-l { left: -2%; background: linear-gradient(90deg, #eef1f6 55%, rgba(238, 241, 246, .85) 75%, rgba(238, 241, 246, 0)); }
+.cc-r { right: -2%; background: linear-gradient(270deg, #f3ece4 55%, rgba(243, 236, 228, .85) 75%, rgba(243, 236, 228, 0)); }
+.cam-cortina img { position: absolute; height: auto; max-width: none; filter: blur(3px); -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+.cc-l .cc1 { width: 120%; left: -10%; top: 40%; }
+.cc-l .cc2 { width: 90%; right: -20%; top: 4%; }
+.cc-r .cc1 { width: 110%; left: -25%; top: 30%; }
+.cc-r .cc2 { width: 120%; right: -15%; bottom: -5%; transform: scaleX(-1); }
+.cam.entrou .cc-l { animation: cam-abre-e 2s cubic-bezier(.65, 0, .25, 1) .15s forwards; }
+.cam.entrou .cc-r { animation: cam-abre-d 2s cubic-bezier(.65, 0, .25, 1) .15s forwards; }
+@keyframes cam-abre-e { 70% { opacity: 1; } to { transform: translateX(-108%) scale(1.15); opacity: 0; } }
+@keyframes cam-abre-d { 70% { opacity: 1; } to { transform: translateX(108%) scale(1.15); opacity: 0; } }
+
+.js .cam:not(.entrou) .cam-bolha { transform: scale(.04); opacity: 0; }
+.js .cam:not(.entrou) .cam-homem { transform: translateY(-85vh); opacity: 0; }
+.js .cam:not(.entrou) .cam-ceu { transform: scale(1.12); }
+.cam.entrou .cam-ceu { animation: cam-ceu-afasta 2.6s cubic-bezier(.3, 0, .2, 1) both; }
+.cam.entrou .cam-bolha { animation: cam-sopra 1.5s cubic-bezier(.3, 1.45, .5, 1) .55s both, cam-pouso .65s ease-out 2.2s both; }
+.cam.entrou .cam-homem { animation: cam-cai 1.1s cubic-bezier(.45, 0, .35, 1) 1.35s both; }
+@keyframes cam-ceu-afasta { from { transform: scale(1.12); } to { transform: none; } }
+@keyframes cam-sopra { 0% { transform: scale(.04); opacity: 0; } 12% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes cam-pouso { 0% { transform: none; } 35% { transform: scale(1.03, .95); } 70% { transform: scale(.99, 1.02); } 100% { transform: none; } }
+@keyframes cam-cai { 0% { transform: translateY(-85vh); opacity: 0; } 18% { opacity: 1; } 72% { transform: none; } 84% { transform: translateY(-12px); } 100% { transform: none; opacity: 1; } }
+
+/* texto, item a item, depois do pouso */
+.cam-txt > * { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1.1s var(--ease); transition-delay: calc(1.9s + var(--i, 0) * .1s); }
+.cam.entrou .cam-txt > * { opacity: 1; transform: none; }
 
 /* a abertura da pagina /sobre usa h1 no titulo */
 .cam-abertura .cam-titulo { font-size: clamp(42px, 5vw, 92px); }
@@ -46,7 +77,8 @@
 @media (max-width: 899px) {
   .cam { height: 170vh; height: 170svh; }
   .cam-ceu { object-position: 58% 40%; }
-  .cam-fig { right: 0; left: 0; margin: 0 auto; top: calc(var(--topo) + 1vh); bottom: auto; height: 46vh; height: 46svh; }
+  .cam-fig { right: auto; left: 50%; transform: translateX(-50%); top: calc(var(--topo) + 1vh); bottom: auto; height: 46vh; height: 46svh; }
+  .cam-cortina > div { width: 70%; }
   .cam-nuvem.n1 { width: 56vw; right: -34vw; bottom: 40vh; opacity: .85; }
   .cam-nuvem.n2 { width: 40vw; right: auto; left: -8vw; top: 6vh; }
   .cam-nuvem.n3 { display: none; }
@@ -66,6 +98,8 @@
   .cam { height: auto; }
   .cam-fixo { position: relative; }
   .cam-bob { animation: none; }
+  .cam-cortina { display: none; }
+  .cam .cam-bolha, .cam .cam-homem, .cam .cam-ceu { animation: none !important; transform: none !important; opacity: 1 !important; }
   .cam-txt > * { opacity: 1; transform: none; transition: none; }
 }
 body.na-cam .cartao-flutua { opacity: 0 !important; pointer-events: none !important; }
