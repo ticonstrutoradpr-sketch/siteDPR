@@ -21,7 +21,6 @@
 /* a casa ampliada 4x por IA, por cima da foto, com as bordas esfumadas (nitida no mergulho) */
 .sb-ceu-hd { position: absolute; height: auto; max-width: none; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
 /* a cor da porta (medida na foto: ~ rgb(80, 40, 15)), com um leve brilho da arandela no alto */
-.sb-porta-rect { position: absolute; left: 0; top: 0; width: 0; height: 0; background: #50280f; opacity: var(--pr, 0); pointer-events: none; }
 .sb-porta-cor { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #5c2f13 0%, #50280f 50%, #43210c 100%); opacity: var(--pc, 0); pointer-events: none; }
 .sb-ceu-recorte { pointer-events: none; opacity: var(--rc, 1); }
 .sb-ceu-homem { position: absolute; height: auto; max-width: none; }

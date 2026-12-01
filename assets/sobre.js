@@ -15,15 +15,17 @@
      T0 (inicio): titulo no marfim, o ceu num painel que comeca no topo da bolha, a bolha inteira e o engenheiro
      recortado (.sb-ceu-recorte, mesma transformacao da cena) saindo do painel por cima do marfim.
      0-.25 o painel abre ate a tela e a camera vai para T1 (cena cobrindo a tela); as nuvens passam pela camera;
-     .3-.7 a camera mergulha na porta (como o mergulho no olho da referencia) ate 7x a foto; a cor e ligada a
-     AMPLIACAO, nao a rolagem: de 3x a 5x a porta vira um retangulo da cor dela (.sb-porta-rect) e de 4,5x a 7x
-     a cor toma a tela (.sb-porta-cor), entao a foto nunca aparece borrada; .72-.8 o titulo entra claro.
+     .3-.7 a camera mergulha na porta (como o mergulho no olho da referencia) ate 4,2x a foto original, que e
+     ate onde a casa ampliada 4x por IA aparece em tamanho natural (nitida); a cor e ligada a AMPLIACAO, nao a
+     rolagem: de 3,2x a 4,2x a tela dissolve na cor da porta (.sb-porta-cor); .72-.8 o titulo entra claro.
+     Com uma foto original maior, subir AMP_FIM (e refazer casa-hd.webp) deixa o mergulho mais fundo.
      Nitidez: a casa tem uma camada ampliada 4x por IA (.sb-ceu-hd) e a cena e DESENHADA no tamanho da tela a
      cada quadro (largura/altura em px + translate), nunca esticada por scale(), que borra no navegador.
      Coordenadas em px de ceu-largo.webp (2425x968 = a foto original de 1625 px com 400 px de ceu espelhado
      de cada lado). */
   var ceu = $('.sb-ceu'), cenas = $$('.sb-ceu-cena'), quadroCeu = $('.sb-ceu-quadro'), ceuTxt = $('.sb-ceu-txt');
-  var recorte = $('.sb-ceu-recorte'), cabeca = $('.sb-ceu-cabeca'), nuvens = $$('.sb-nuvem'), portaCor = $('.sb-porta-cor'), portaRet = $('.sb-porta-rect');
+  var recorte = $('.sb-ceu-recorte'), cabeca = $('.sb-ceu-cabeca'), nuvens = $$('.sb-nuvem'), portaCor = $('.sb-porta-cor');
+  var AMP_FIM = 4.2, AMP_COR = 3.2; /* ampliacao maxima da foto original e onde a cor comeca a entrar */
   var IMG_W = 2425, IMG_H = 968;
   var BOLHA_X = 1352, CAPACETE_Y = 10, BOLHA_TOPO_Y = 318, CAIXA_W = 625, CAIXA_H = 930, CAIXA_CY = 475; /* engenheiro + bolha */
   var PORTA = [1388, 631, 54, 129]; /* x, y, largura e altura da porta (madeira) */
@@ -47,9 +49,7 @@
     }
     var T1 = [s1, lx1, ly1, gx1, gy1];
     /* T2: a porta no centro com a foto a 7x (alem disso ela ja estaria coberta pela cor) */
-    var ampFim = Math.max(7.5, 1.2 * Math.max(W / PORTA[2], H / PORTA[3]) * .55); /* a porta passa da altura da tela */
-    var T2 = [Math.max(s1 * 1.5, ampFim / b), (PORTA[0] + PORTA[2] / 2) * b, (PORTA[1] + PORTA[3] / 2) * b, W / 2, H / 2];
-    var ampTela = H / PORTA[3]; /* ampliacao em que a porta tem a altura da tela */
+    var T2 = [Math.max(s1 * 1.5, AMP_FIM / b), (PORTA[0] + PORTA[2] / 2) * b, (PORTA[1] + PORTA[3] / 2) * b, W / 2, H / 2];
     var painel = topo0 + (BOLHA_TOPO_Y - CAPACETE_Y) * b; /* o painel comeca no topo da bolha */
     if (!calmo && ceu.getBoundingClientRect().bottom < 0) return;
     var p = calmo ? 1 : prog(ceu), s, lx, ly, gx, gy, t;
@@ -64,16 +64,12 @@
       lx = mistura(T1[1], T2[1], k); ly = mistura(T1[2], T2[2], k); gx = mistura(T1[3], T2[3], k); gy = mistura(T1[4], T2[4], k);
     }
     var amp = b * s; /* quantas vezes a foto original esta ampliada */
-    var cor = p >= .3 ? suave(faixa(amp, ampTela * .85, ampFim)) : 0, cheia = cor >= 1;
+    var cor = p >= .3 ? suave(faixa(amp, AMP_COR, AMP_FIM * .995)) : 0, cheia = cor >= 1;
     /* desenha no tamanho real (nitido) em vez de esticar com scale() */
     var ox = gx - s * lx, oy = gy - s * ly;
     var cw = (iw * s).toFixed(1) + 'px', ch = (ih * s).toFixed(1) + 'px';
     var tr = 'translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px)';
     cenas.forEach(function (c) { c.style.width = cw; c.style.height = ch; c.style.transform = tr; });
-    /* a porta vira a cor dela: retangulo em cima da madeira, que cresce junto com o zoom */
-    portaRet.style.left = (ox + PORTA[0] * amp).toFixed(1) + 'px'; portaRet.style.top = (oy + PORTA[1] * amp).toFixed(1) + 'px';
-    portaRet.style.width = (PORTA[2] * amp).toFixed(1) + 'px'; portaRet.style.height = (PORTA[3] * amp).toFixed(1) + 'px';
-    portaRet.style.setProperty('--pr', (p >= .3 ? suave(faixa(amp, ampTela * .6, ampTela * .9)) : 0).toFixed(3));
     quadroCeu.style.clipPath = 'inset(' + (painel * (1 - suave(faixa(p, 0, .25)))).toFixed(1) + 'px 0 0 0)';
     quadroCeu.style.visibility = cheia ? 'hidden' : ''; /* com a cor da porta cheia, a foto gigante nao precisa ser desenhada */
     portaCor.style.setProperty('--pc', cor.toFixed(3));
