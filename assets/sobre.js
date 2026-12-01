@@ -15,45 +15,18 @@
      T0 (inicio): titulo no marfim, o ceu num painel que comeca no topo da bolha, a bolha inteira e o engenheiro
      recortado (.sb-ceu-recorte, mesma transformacao da cena) saindo do painel por cima do marfim.
      0-.25 o painel abre ate a tela e a camera vai para T1 (cena cobrindo a tela); as nuvens passam pela camera;
-     .3-.5 a camera se aproxima da casa (T2, no centro, sem passar de 1.9x a foto, para continuar nitida) e para;
-     .5 a cena e trocada pelas ripas (.sb-ripas), cuja frente reconstroi exatamente o quadro parado;
-     .5-.74 as ripas giram uma a uma, da esquerda para a direita, e o verso forma a obra (Caucaia II);
-     .7-.78 o titulo (.sb-abre) entra claro sobre a obra; depois a obra se aproxima devagar.
+     .3-.7 a camera mergulha na porta (como o mergulho no olho da referencia) ate 7x a foto; a cor e ligada a
+     AMPLIACAO, nao a rolagem: de 3x a 5x a porta vira um retangulo da cor dela (.sb-porta-rect) e de 4,5x a 7x
+     a cor toma a tela (.sb-porta-cor), entao a foto nunca aparece borrada; .72-.8 o titulo entra claro.
+     Nitidez: a casa tem uma camada ampliada 4x por IA (.sb-ceu-hd) e a cena e DESENHADA no tamanho da tela a
+     cada quadro (largura/altura em px + translate), nunca esticada por scale(), que borra no navegador.
      Coordenadas em px de ceu-largo.webp (2425x968 = a foto original de 1625 px com 400 px de ceu espelhado
      de cada lado). */
   var ceu = $('.sb-ceu'), cenas = $$('.sb-ceu-cena'), quadroCeu = $('.sb-ceu-quadro'), ceuTxt = $('.sb-ceu-txt');
-  var recorte = $('.sb-ceu-recorte'), cabeca = $('.sb-ceu-cabeca'), nuvens = $$('.sb-nuvem'), ripas = $('.sb-ripas');
+  var recorte = $('.sb-ceu-recorte'), cabeca = $('.sb-ceu-cabeca'), nuvens = $$('.sb-nuvem'), portaCor = $('.sb-porta-cor'), portaRet = $('.sb-porta-rect');
   var IMG_W = 2425, IMG_H = 968;
   var BOLHA_X = 1352, CAPACETE_Y = 10, BOLHA_TOPO_Y = 318, CAIXA_W = 625, CAIXA_H = 930, CAIXA_CY = 475; /* engenheiro + bolha */
-  var CASA = [1345, 627, 300]; /* centro e altura da casa */
-  var listaRipas = [], geoRipas = '';
-  /* cria as faixas (12 no computador, 6 no celular) e acerta frente e verso para a tela e a escala atuais */
-  function montaRipas(W, H, frenteW, frenteH, fx, fy) {
-    var n = W >= 900 ? 12 : 6, chave = [W, H, n, frenteW.toFixed(1), fx.toFixed(1), fy.toFixed(1)].join('|');
-    if (chave === geoRipas) return;
-    geoRipas = chave;
-    if (listaRipas.length !== n) {
-      ripas.innerHTML = ''; listaRipas = [];
-      for (var i = 0; i < n; i++) {
-        var d = document.createElement('div'); d.className = 'sb-ripa';
-        d.innerHTML = '<i class="f"></i><i class="v"></i>';
-        ripas.appendChild(d); listaRipas.push(d);
-      }
-    }
-    var vw = +ripas.dataset.versoW, vh = +ripas.dataset.versoH, vs = Math.max(W / vw, H / vh);
-    var bw = vw * vs, bh = vh * vs, bx = (W - bw) / 2, by = (H - bh) / 2;
-    listaRipas.forEach(function (d, i) {
-      var l = Math.round(i * W / n), w = Math.round((i + 1) * W / n) - l + 1; /* 1 px a mais: sem fresta entre as faixas */
-      d.style.left = l + 'px'; d.style.width = w + 'px';
-      var f = d.firstChild, v = d.lastChild;
-      f.style.backgroundImage = 'url(/fotos/sobre/ceu-largo.webp)';
-      f.style.backgroundSize = frenteW.toFixed(1) + 'px ' + frenteH.toFixed(1) + 'px';
-      f.style.backgroundPosition = (fx - l).toFixed(1) + 'px ' + fy.toFixed(1) + 'px';
-      v.style.backgroundImage = 'url(' + ripas.dataset.verso + ')';
-      v.style.backgroundSize = bw.toFixed(1) + 'px ' + bh.toFixed(1) + 'px';
-      v.style.backgroundPosition = (bx - l).toFixed(1) + 'px ' + by.toFixed(1) + 'px';
-    });
-  }
+  var PORTA = [1388, 631, 54, 129]; /* x, y, largura e altura da porta (madeira) */
   var suave = function (t) { return t * t * (3 - 2 * t); };
   var faixa = function (p, a, b) { return limita((p - a) / (b - a)); };
   var mistura = function (a, b, t) { return a + (b - a) * t; };
@@ -64,7 +37,6 @@
     var topo0 = deitada ? H * .1 : Math.max(H * .1, cabeca.offsetTop + cabeca.offsetHeight + 14);
     var b = Math.min((H * 1.02 - topo0) / CAIXA_H, W * .96 / CAIXA_W);
     var iw = IMG_W * b, ih = IMG_H * b;
-    cenas.forEach(function (c) { c.style.width = iw + 'px'; c.style.height = ih + 'px'; });
     /* tomada = [escala, x e y do ponto na cena, x e y desse ponto na tela] */
     var T0 = [1, BOLHA_X * b, CAPACETE_Y * b, W / 2, topo0];
     var b1 = deitada ? Math.max(W / IMG_W, H / IMG_H) : Math.min(Math.max(W / IMG_W, H / IMG_H), W * .92 / CAIXA_W);
@@ -74,36 +46,41 @@
       gy1 = Math.min(ly1 * s1, Math.max(H - (ih - ly1) * s1, gy1));
     }
     var T1 = [s1, lx1, ly1, gx1, gy1];
-    /* T2: a casa no centro, grande mas sem passar de 1.9x a foto (continua nitida) */
-    var T2 = [Math.max(s1, Math.min(H * .6 / (CASA[2] * b), 1.9 / b)), CASA[0] * b, CASA[1] * b, W / 2, H / 2];
+    /* T2: a porta no centro com a foto a 7x (alem disso ela ja estaria coberta pela cor) */
+    var ampFim = Math.max(7.5, 1.2 * Math.max(W / PORTA[2], H / PORTA[3]) * .55); /* a porta passa da altura da tela */
+    var T2 = [Math.max(s1 * 1.5, ampFim / b), (PORTA[0] + PORTA[2] / 2) * b, (PORTA[1] + PORTA[3] / 2) * b, W / 2, H / 2];
+    var ampTela = H / PORTA[3]; /* ampliacao em que a porta tem a altura da tela */
     var painel = topo0 + (BOLHA_TOPO_Y - CAPACETE_Y) * b; /* o painel comeca no topo da bolha */
     if (!calmo && ceu.getBoundingClientRect().bottom < 0) return;
-    var p = calmo ? 1 : prog(ceu), s, lx, ly, gx, gy, de, para, t;
-    if (p < .3) { de = T0; para = T1; t = suave(faixa(p, 0, .25)); }
-    else { de = T1; para = T2; t = suave(faixa(p, .3, .5)); }
-    s = de[0] * Math.pow(para[0] / de[0], t);
-    lx = mistura(de[1], para[1], t); ly = mistura(de[2], para[2], t); gx = mistura(de[3], para[3], t); gy = mistura(de[4], para[4], t);
-    var tr = 'translate(' + (gx - s * lx).toFixed(1) + 'px,' + (gy - s * ly).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
-    cenas.forEach(function (c) { c.style.transform = tr; });
-    quadroCeu.style.clipPath = 'inset(' + (painel * (1 - suave(faixa(p, 0, .25)))).toFixed(1) + 'px 0 0 0)';
-    /* ripas: a partir de .5 a cena parada em T2 vira faixas que giram */
-    var ligadas = p >= .5;
-    ripas.classList.toggle('ligada', ligadas);
-    quadroCeu.style.visibility = ligadas ? 'hidden' : '';
-    if (ligadas) {
-      var s2 = T2[0];
-      montaRipas(W, H, iw * s2, ih * s2, W / 2 - s2 * T2[1], H / 2 - s2 * T2[2]);
-      var u = faixa(p, .5, .74), n = listaRipas.length, larg = .45, passo = (1 - larg) / Math.max(1, n - 1);
-      listaRipas.forEach(function (d, i) {
-        var g = suave(faixa(u, i * passo, i * passo + larg));
-        d.style.setProperty('--g', g.toFixed(4));
-        d.style.setProperty('--s', Math.sin(Math.PI * g).toFixed(3));
-      });
-      ripas.style.setProperty('--kb', (1 + .05 * suave(faixa(p, .74, 1))).toFixed(4)); /* a obra se aproxima devagar */
+    var p = calmo ? 1 : prog(ceu), s, lx, ly, gx, gy, t;
+    if (p < .3) {
+      t = suave(faixa(p, 0, .25));
+      s = T0[0] * Math.pow(T1[0] / T0[0], t);
+      lx = mistura(T0[1], T1[1], t); ly = mistura(T0[2], T1[2], t); gx = mistura(T0[3], T1[3], t); gy = mistura(T0[4], T1[4], t);
+    } else {
+      /* zoom com velocidade constante (escala geometrica), suavizado so nas pontas; a porta vai ao centro ate .6 */
+      t = suave(faixa(p, .3, .7)); var k = suave(faixa(p, .3, .56));
+      s = T1[0] * Math.pow(T2[0] / T1[0], t);
+      lx = mistura(T1[1], T2[1], k); ly = mistura(T1[2], T2[2], k); gx = mistura(T1[3], T2[3], k); gy = mistura(T1[4], T2[4], k);
     }
-    abre.style.setProperty('--ti', faixa(p, .7, .78).toFixed(3));
+    var amp = b * s; /* quantas vezes a foto original esta ampliada */
+    var cor = p >= .3 ? suave(faixa(amp, ampTela * .85, ampFim)) : 0, cheia = cor >= 1;
+    /* desenha no tamanho real (nitido) em vez de esticar com scale() */
+    var ox = gx - s * lx, oy = gy - s * ly;
+    var cw = (iw * s).toFixed(1) + 'px', ch = (ih * s).toFixed(1) + 'px';
+    var tr = 'translate(' + ox.toFixed(1) + 'px,' + oy.toFixed(1) + 'px)';
+    cenas.forEach(function (c) { c.style.width = cw; c.style.height = ch; c.style.transform = tr; });
+    /* a porta vira a cor dela: retangulo em cima da madeira, que cresce junto com o zoom */
+    portaRet.style.left = (ox + PORTA[0] * amp).toFixed(1) + 'px'; portaRet.style.top = (oy + PORTA[1] * amp).toFixed(1) + 'px';
+    portaRet.style.width = (PORTA[2] * amp).toFixed(1) + 'px'; portaRet.style.height = (PORTA[3] * amp).toFixed(1) + 'px';
+    portaRet.style.setProperty('--pr', (p >= .3 ? suave(faixa(amp, ampTela * .6, ampTela * .9)) : 0).toFixed(3));
+    quadroCeu.style.clipPath = 'inset(' + (painel * (1 - suave(faixa(p, 0, .25)))).toFixed(1) + 'px 0 0 0)';
+    quadroCeu.style.visibility = cheia ? 'hidden' : ''; /* com a cor da porta cheia, a foto gigante nao precisa ser desenhada */
+    portaCor.style.setProperty('--pc', cor.toFixed(3));
+    abre.style.setProperty('--ti', faixa(p, .72, .8).toFixed(3));
     if (p > .72) abre.classList.add('chegou');
-    recorte.style.setProperty('--rc', ligadas ? 0 : (1 - faixa(p, .26, .32)).toFixed(3));
+    recorte.style.visibility = p > .34 ? 'hidden' : '';
+    recorte.style.setProperty('--rc', (1 - faixa(p, .26, .32)).toFixed(3));
     cabeca.style.setProperty('--cab', (1 - faixa(p, 0, .14)).toFixed(3));
     ceuTxt.style.setProperty('--tx', (1 - faixa(p, .03, .12)).toFixed(3));
     if (calmo) return;

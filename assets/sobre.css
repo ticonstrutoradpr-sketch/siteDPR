@@ -18,17 +18,15 @@
 .sb-ceu-titulo span + span { color: var(--areia-escura); }
 .sb-ceu-lista { list-style: none; margin: 0; padding: .6em 0 0; display: grid; gap: 8px; font: 400 13px/1.3 var(--titulo); letter-spacing: .2em; text-transform: uppercase; color: var(--taupe); }
 .sb-ceu-quadro { position: absolute; inset: 0; overflow: hidden; background: #8fb2dc; clip-path: inset(40vh 0 0 0); }
-/* ripas: cada faixa tem frente (a cena congelada) e verso (a obra); giram uma a uma, da esquerda para a direita */
-.sb-ripas { position: absolute; inset: 0; perspective: 1700px; visibility: hidden; transform: scale(var(--kb, 1)); pointer-events: none; }
-.sb-ripas.ligada { visibility: visible; }
-.sb-ripa { position: absolute; top: 0; height: 100%; transform-style: preserve-3d; transform: rotateY(calc(var(--g, 0) * -180deg)); }
-.sb-ripa i { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-repeat: no-repeat; }
-.sb-ripa i.v { transform: rotateY(180deg); }
-.sb-ripa i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26, 25, 24, .55), rgba(26, 25, 24, .15)); opacity: var(--s, 0); }
+/* a casa ampliada 4x por IA, por cima da foto, com as bordas esfumadas (nitida no mergulho) */
+.sb-ceu-hd { position: absolute; height: auto; max-width: none; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+/* a cor da porta (medida na foto: ~ rgb(80, 40, 15)), com um leve brilho da arandela no alto */
+.sb-porta-rect { position: absolute; left: 0; top: 0; width: 0; height: 0; background: #50280f; opacity: var(--pr, 0); pointer-events: none; }
+.sb-porta-cor { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #5c2f13 0%, #50280f 50%, #43210c 100%); opacity: var(--pc, 0); pointer-events: none; }
 .sb-ceu-recorte { pointer-events: none; opacity: var(--rc, 1); }
 .sb-ceu-homem { position: absolute; height: auto; max-width: none; }
 .sb-ceu-fundo { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; object-position: 8% 50%; filter: blur(22px); }
-.sb-ceu-cena { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; }
+.sb-ceu-cena { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
 .sb-ceu-img { display: block; width: 100%; height: 100%; }
 .sb-nuvem { position: absolute; height: auto; pointer-events: none; will-change: transform, opacity; }
 .sb-ceu-txt { position: absolute; left: 0; right: 0; bottom: clamp(30px, 6vh, 60px); opacity: var(--tx, 1); }
@@ -36,18 +34,16 @@
 .sb-ceu-txt .sb-desce { color: var(--marfim); text-shadow: 0 1px 14px rgba(26, 25, 24, .35); }
 .sb-ceu-txt .sb-desce i { background: rgba(244, 241, 236, .4); }
 .sb-ceu-txt .sb-desce i::after { background: var(--marfim); }
-/* 1. quadro final da abertura: titulo claro sobre a obra; as animacoes esperam .chegou (sobre.js) */
+/* 1. quadro final da abertura: titulo claro sobre a cor da porta; as animacoes esperam .chegou (sobre.js) */
 .sb-abre { position: absolute; inset: 0; display: grid; align-items: end; padding: calc(var(--topo) + 60px) 0 clamp(60px, 10vh, 110px); opacity: var(--ti, 0); }
-.sb-abre::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26, 25, 24, .72) 0%, rgba(26, 25, 24, .5) 38%, rgba(26, 25, 24, 0) 70%), linear-gradient(0deg, rgba(26, 25, 24, .4), rgba(26, 25, 24, 0) 42%); }
 .sb-abre .sb-rot { color: var(--areia); }
-.sb-abre h1 { color: var(--marfim) !important; font-weight: 300 !important; text-shadow: 0 2px 30px rgba(26, 25, 24, .35); }
-.sb-abre h1 em { color: #d9bf98 !important; font-weight: 300 !important; }
+.sb-abre h1 { color: var(--marfim) !important; }
+.sb-abre h1 em { color: #d9bf98 !important; }
 .sb-abre .sb-abre-pe { border-top-color: rgba(244, 241, 236, .3); }
 .sb-abre .sb-abre-pe p { color: rgba(244, 241, 236, .88); }
 .sb-abre .sb-desce { color: var(--marfim); }
 .sb-abre .sb-desce i { background: rgba(244, 241, 236, .35); }
 .sb-abre .sb-desce i::after { background: var(--marfim); }
-.sb-legenda { position: absolute; right: max(var(--margem), (100% - var(--largura)) / 2); top: calc(var(--topo) + 18px); font: 500 11px/1.3 var(--titulo); letter-spacing: .2em; text-transform: uppercase; color: rgba(244, 241, 236, .78); text-shadow: 0 1px 8px rgba(26, 25, 24, .4); }
 .sb-abre:not(.chegou) h1 .m > span, .sb-abre:not(.chegou) .sb-abre-pe { animation-play-state: paused; }
 .sb-abre .cont { position: relative; display: grid; gap: 34px; }
 .sb-abre .cont > * { max-width: min(54%, 820px); }
@@ -148,10 +144,7 @@
   .sb-abre { padding-bottom: clamp(40px, 6vh, 70px); }
   .sb-abre .cont { gap: 22px; }
   .sb-abre .cont > * { max-width: none; }
-  .sb-abre h1 { font-size: clamp(38px, 11vw, 56px); }
-  .sb-abre::before { background: linear-gradient(0deg, rgba(26, 25, 24, .72) 0%, rgba(26, 25, 24, .4) 45%, rgba(26, 25, 24, 0) 75%); }
-  .sb-legenda { right: auto; left: var(--margem); max-width: 60%; font-size: 10px; }
-  .sb-manifesto { height: 220vh; }
+  .sb-abre h1 { font-size: clamp(38px, 11vw, 56px); }  .sb-manifesto { height: 220vh; }
   .sb-paineis { flex-direction: column; height: auto; }
   .sb-painel { flex: none; height: 120px; transition: height 1s var(--ease); }
   .sb-painel.ativo { flex: none; height: 360px; }
