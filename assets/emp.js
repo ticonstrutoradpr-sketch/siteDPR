@@ -1,6 +1,11 @@
-/* Paginas dos empreendimentos, 2a versao "revista de luxo" (estilo em assets/emp.css):
-   entradas suaves ([data-ep] e .ep-revela ganham .vis ao aparecer), leve paralaxe nas fotos grandes, numeros que
-   contam, topo claro sobre a foto da abertura, e o "proximo empreendimento" com a troca suave (assets/vai.js). */
+/* Paginas dos empreendimentos, 4a versao "chic" (estilo em assets/emp.css). Ela detestou a 3a ("grotesco": passeio
+   3D, particulas, cursor) e a 2a ficou "basica". Aqui so movimentos finos, no vocabulario do site que ela aprovou:
+   - entrada em cortina de faixas marfim (como o menu, que ela amou), revelando a foto da abertura;
+   - textos e fotos que entram suaves ([data-ep] e .ep-revela ganham .vis);
+   - a foto anda devagar dentro da moldura ao rolar (paralaxe interna, .ep-par);
+   - curvas de nivel tom sobre tom no fundo da localizacao (como a vitrine da home);
+   - numeros que contam; troca de pagina com veu marfim (assets/vai.js).
+   assets/emp-tunel.js (o passeio 3D da 3a versao) ficou no repositorio, sem uso. */
 (function () {
   var doc = document.documentElement, body = document.body;
   var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,20 +13,11 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var limita = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
-  /* chegada: o veu marfim da troca de pagina se desfaz */
-  var veio = null;
-  try { veio = sessionStorage.getItem('dprCortina'); sessionStorage.removeItem('dprCortina'); } catch (e) {}
-  if (veio && !calmo && body.animate) {
-    var v = document.createElement('div');
-    v.setAttribute('aria-hidden', 'true');
-    v.style.cssText = 'position:fixed;inset:0;z-index:300;pointer-events:none;background:#F4F1EC';
-    body.appendChild(v);
-    v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 100, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' }).onfinish = function () { v.remove(); };
-  }
+  /* chegada pela vitrine ou pelo "proximo": o veu marfim se desfaz por baixo da cortina */
+  try { sessionStorage.removeItem('dprCortina'); } catch (e) {}
 
-  /* entradas */
-  /* a foto que se revela nasce escondida pelo proprio clip-path, e o IntersectionObserver nao ve elemento com area
-     visivel zero: observa-se o pai (a moldura ou o botao) e a classe vai para a foto */
+  /* entradas: a foto que se revela nasce escondida pelo proprio clip-path, e o IntersectionObserver nao ve
+     elemento com area visivel zero; observa-se o pai e a classe vai para a foto */
   var alvos = $$('[data-ep], .ep-revela');
   if (calmo || !('IntersectionObserver' in window)) alvos.forEach(function (el) { el.classList.add('vis'); });
   else {
@@ -51,7 +47,7 @@
         o.disconnect();
         var t0 = performance.now();
         (function passo(agora) {
-          var k = limita((agora - t0) / 1800, 0, 1), q = 1 - Math.pow(1 - k, 3);
+          var k = limita((agora - t0) / 2000, 0, 1), q = 1 - Math.pow(1 - k, 3);
           el.textContent = fmt(alvo * q, casas);
           if (k < 1) requestAnimationFrame(passo);
         })(t0);
@@ -59,101 +55,72 @@
     }, { threshold: .5 }).observe(el);
   });
 
-  var fino = window.matchMedia('(pointer: fine)').matches;
-
-  /* ---------- abertura imersiva: camera avanca na foto ao rolar, foto inclina com o mouse, luzes no ar ---------- */
-  var abre = $('.ep-abre'), fixoA = abre && $('.ep-abre-fixo', abre), fotoAbre = abre && $('.ep-abre-foto', abre);
-  var hmx = 0, hmy = 0, hax = 0, hay = 0, hp = 0;
-  if (fixoA && fino) fixoA.addEventListener('pointermove', function (e) { hmx = e.clientX / window.innerWidth * 2 - 1; hmy = e.clientY / window.innerHeight * 2 - 1; });
-  var luzes = abre && $('.ep-luzes', abre), gl = luzes && luzes.getContext('2d'), motas = [];
-  function medeLuzes() {
-    if (!luzes) return;
+  /* curvas de nivel da localizacao: tom sobre tom, respirando devagar, so com a secao na tela */
+  var local = $('.ep-local'), cv = local && $('.ep-curvas', local), gc = cv && cv.getContext('2d');
+  var CW = 0, CH = 0, PASSO = 22, NIVEIS = [], semente = local ? (+local.getAttribute('data-semente') || 1) : 1, vendo = false, ultimo = 0, t0 = performance.now();
+  for (var nv = -2.1; nv <= 2.11; nv += .3) NIVEIS.push(nv);
+  function medeCurvas() {
+    if (!cv) return;
     var d = Math.min(2, window.devicePixelRatio || 1);
-    luzes.width = Math.round(fixoA.clientWidth * d); luzes.height = Math.round(fixoA.clientHeight * d);
-    gl.setTransform(d, 0, 0, d, 0, 0);
-    if (!motas.length) for (var i = 0; i < (window.innerWidth < 900 ? 34 : 70); i++) motas.push({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .7, r: .6 + Math.random() * 2.2, v: .00025 + Math.random() * .0006, f: Math.random() * 6.28 });
+    CW = local.clientWidth; CH = local.clientHeight;
+    cv.width = Math.round(CW * d); cv.height = Math.round(CH * d);
+    gc.setTransform(d, 0, 0, d, 0, 0);
   }
-  function anima(t) {
-    requestAnimationFrame(anima);
-    if (!abre) return;
-    var r = abre.getBoundingClientRect();
-    if (r.bottom < 0) return;
-    hax += (hmx - hax) * .06; hay += (hmy - hay) * .06;
-    hp = Math.max(0, Math.min(1, -r.top / Math.max(1, abre.offsetHeight - window.innerHeight)));
-    var e = hp * hp * (3 - 2 * hp);
-    fixoA.style.setProperty('--hp', hp.toFixed(4));
-    fixoA.style.setProperty('--hv', e.toFixed(3));
-    fotoAbre.style.setProperty('--hz', (1 + e * .42).toFixed(4));
-    fotoAbre.style.setProperty('--hry', (hax * 3.2).toFixed(3) + 'deg');
-    fotoAbre.style.setProperty('--hrx', (-hay * 2.2).toFixed(3) + 'deg');
-    fotoAbre.style.setProperty('--hx', (-hax * 18).toFixed(1) + 'px');
-    fotoAbre.style.setProperty('--hy', (-hay * 12 + e * 40).toFixed(1) + 'px');
-    if (gl) {
-      var W = fixoA.clientWidth, H = fixoA.clientHeight;
-      gl.clearRect(0, 0, W, H);
-      motas.forEach(function (m) {
-        m.y -= m.v * m.z; if (m.y < -.05) { m.y = 1.05; m.x = Math.random(); }
-        var x = (m.x + Math.sin(t / 2400 + m.f) * .012) * W + hax * -40 * m.z, y = m.y * H + hay * -26 * m.z - e * 160 * m.z;
-        var a = (.35 + .4 * Math.sin(t / 900 + m.f)) * m.z, rr = m.r * (1 + e * 1.4) * m.z * 2.2;
-        var g = gl.createRadialGradient(x, y, 0, x, y, rr * 3);
-        g.addColorStop(0, 'rgba(255, 236, 205,' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(255, 220, 170, 0)');
-        gl.fillStyle = g; gl.beginPath(); gl.arc(x, y, rr * 3, 0, 6.283); gl.fill();
-      });
-    }
+  function relevo(x, y, t, sd) {
+    var u = x / 320, w = y / 320;
+    return Math.sin(u * 1.25 + sd * 1.7 + t * .12) * Math.cos(w * 1.05 - sd + t * .08)
+      + .65 * Math.sin((u + w) * 1.7 + sd * 2.3 - t * .07)
+      + .5 * Math.cos(Math.hypot(u - 2.4 - Math.sin(sd) * .8, w - 1.5 - Math.cos(sd) * .5) * 2.2 - t * .15)
+      + .25 * Math.sin(u * 3.1 - w * 2.4 + sd * 4.1);
   }
-  if (abre && !calmo) { medeLuzes(); window.addEventListener('resize', medeLuzes); requestAnimationFrame(anima); }
-
-  /* ---------- passeio 3D: carrega o three.js so quando a galeria chega perto ---------- */
-  var tunel = $('.ep-tunel');
-  if (tunel && !calmo && 'IntersectionObserver' in window) {
-    var fotosT = []; try { fotosT = JSON.parse($('#galerias').textContent).esta || []; } catch (e) {}
-    var ot = new IntersectionObserver(function (es) {
-      if (!es.some(function (e) { return e.isIntersecting; })) return;
-      ot.disconnect();
-      doc.classList.add('ep-tunel-ok');
-      import('/assets/emp-tunel.js').then(function (m) { if (!m.inicia(tunel, fotosT)) doc.classList.remove('ep-tunel-ok'); })
-        .catch(function () { doc.classList.remove('ep-tunel-ok'); });
-    }, { rootMargin: '120% 0px' });
-    ot.observe(tunel.parentElement);
-  }
-
-  /* ---------- fotos em arco inclinam com o mouse (escuta o pai, gira o filho: 3D na caixa que escuta perde o mouse) ---------- */
-  if (fino && !calmo) $$('.ep-inclina').forEach(function (f) {
-    var pai = f.parentElement;
-    pai.addEventListener('pointermove', function (e) {
-      var r = pai.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      f.style.setProperty('--iry', (x * 9).toFixed(2) + 'deg'); f.style.setProperty('--irx', (-y * 7).toFixed(2) + 'deg');
-      f.style.setProperty('--iix', (-x * 16).toFixed(1) + 'px'); f.style.setProperty('--iiy', (-y * 12).toFixed(1) + 'px');
-      body.classList.add('ep-cursor-ver');
+  var grade = null;
+  function desenhaCurvas(agora) {
+    if (!CW) medeCurvas();
+    var t = calmo ? 0 : (agora - t0) / 1000, cols = Math.ceil(CW / PASSO) + 1, rows = Math.ceil(CH / PASSO) + 1;
+    if (!grade || grade.length !== cols * rows) grade = new Float32Array(cols * rows);
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) grade[r * cols + c] = relevo(c * PASSO, r * PASSO, t, semente);
+    gc.clearRect(0, 0, CW, CH);
+    gc.strokeStyle = '#C9BFB1';
+    NIVEIS.forEach(function (nivel, k) {
+      gc.beginPath();
+      for (var r = 0; r < rows - 1; r++) for (var c = 0; c < cols - 1; c++) {
+        var i = r * cols + c, v0 = grade[i], v1 = grade[i + 1], v2 = grade[i + cols + 1], v3 = grade[i + cols];
+        var caso = (v0 > nivel ? 1 : 0) | (v1 > nivel ? 2 : 0) | (v2 > nivel ? 4 : 0) | (v3 > nivel ? 8 : 0);
+        if (caso === 0 || caso === 15) continue;
+        var x0 = c * PASSO, y0 = r * PASSO, q = [];
+        if ((caso & 1) !== ((caso & 2) >> 1)) q.push(x0 + PASSO * (nivel - v0) / (v1 - v0), y0);
+        if (((caso & 2) >> 1) !== ((caso & 4) >> 2)) q.push(x0 + PASSO, y0 + PASSO * (nivel - v1) / (v2 - v1));
+        if (((caso & 4) >> 2) !== ((caso & 8) >> 3)) q.push(x0 + PASSO * (nivel - v3) / (v2 - v3), y0 + PASSO);
+        if (((caso & 8) >> 3) !== (caso & 1)) q.push(x0, y0 + PASSO * (nivel - v0) / (v3 - v0));
+        if (q.length >= 4) { gc.moveTo(q[0], q[1]); gc.lineTo(q[2], q[3]); }
+        if (q.length === 8) { gc.moveTo(q[4], q[5]); gc.lineTo(q[6], q[7]); }
+      }
+      gc.globalAlpha = k % 3 === 0 ? .8 : .4; gc.lineWidth = k % 3 === 0 ? 1 : .6;
+      gc.stroke();
     });
-    pai.addEventListener('pointerleave', function () { ['--iry', '--irx', '--iix', '--iiy'].forEach(function (v) { f.style.removeProperty(v); }); body.classList.remove('ep-cursor-ver'); });
-  });
-
-  /* ---------- cursor proprio ---------- */
-  if (fino && !calmo) {
-    var cur = document.createElement('div'); cur.className = 'ep-cursor'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = 'Ver';
-    body.appendChild(cur);
-    var cx = -100, cy = -100, kx = -100, ky = -100;
-    window.addEventListener('pointermove', function (e) { cx = e.clientX; cy = e.clientY; cur.classList.add('mostra'); }, { passive: true });
-    document.addEventListener('pointerleave', function () { cur.classList.remove('mostra'); });
-    $$('.ep-foto-bt, .ep-prox').forEach(function (el) {
-      el.addEventListener('pointerenter', function () { body.classList.add('ep-cursor-ver'); });
-      el.addEventListener('pointerleave', function () { body.classList.remove('ep-cursor-ver'); });
-    });
-    (function segue() { kx += (cx - kx) * .2; ky += (cy - ky) * .2; cur.style.transform = 'translate3d(' + kx.toFixed(1) + 'px,' + ky.toFixed(1) + 'px,0)'; requestAnimationFrame(segue); })();
+    gc.globalAlpha = 1;
+  }
+  if (cv) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { vendo = e.isIntersecting; }); }, { rootMargin: '15% 0px' }).observe(local);
+    (function gira(agora) {
+      if ((vendo || !ultimo) && agora - ultimo > 90) { ultimo = agora; desenhaCurvas(agora); }
+      if (!calmo) requestAnimationFrame(gira);
+    })(performance.now());
+    window.addEventListener('resize', function () { medeCurvas(); desenhaCurvas(performance.now()); });
   }
 
-  /* rolagem: paralaxe leve, topo claro sobre a abertura e veu do topo depois dela */
-  var larga = $$('.ep-larga'), topoEl = $('.topo'), yAntes = window.scrollY;
+  /* rolagem: a foto da abertura desce devagar; as fotos andam dentro da moldura; topo claro sobre a abertura */
+  var abre = $('.ep-abre'), fotoAbre = abre && $('.ep-abre-foto', abre), pars = $$('.ep-par'), topoEl = $('.topo'), yAntes = window.scrollY;
   function quadro() {
     pedido = false;
     var H = window.innerHeight, y = window.scrollY;
     if (!calmo) {
-      larga.forEach(function (f) {
+      if (fotoAbre && y < H * 1.2) fotoAbre.style.setProperty('--ep-desce', (y * .3).toFixed(1) + 'px');
+      pars.forEach(function (f) {
         var r = f.getBoundingClientRect();
         if (r.bottom < 0 || r.top > H) return;
         var c = (r.top + r.height / 2 - H / 2) / (H / 2 + r.height / 2);
-        f.style.setProperty('--py', (c * -9).toFixed(2) + '%');
+        f.style.setProperty('--py', (c * -7).toFixed(2) + '%');
       });
     }
     var sobre = abre ? abre.getBoundingClientRect().bottom > 80 : false;
@@ -169,8 +136,6 @@
   window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true });
   window.addEventListener('resize', quadro);
   quadro();
-
-  /* foto ampliada pelo teclado (as fotos do mosaico sao botoes; o clique e do dpr.js, pelo data-galeria) */
 
   /* proximo empreendimento: troca suave */
   var prox = $('.ep-prox');

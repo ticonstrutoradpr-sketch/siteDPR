@@ -121,7 +121,7 @@
   <section class="ep-abre" aria-labelledby="ep-titulo">
    <div class="ep-abre-fixo">
     <div class="ep-abre-cena"><img class="ep-abre-foto" src="/fotos/emp/moradas-torres.webp" srcset="/fotos/emp/moradas-torres-900.webp 900w, /fotos/emp/moradas-torres.webp 1600w" sizes="100vw" alt="Torres do Moradas das Roseiras II" fetchpriority="high"></div>
-    <canvas class="ep-luzes" aria-hidden="true"></canvas>
+    <div class="ep-faixas" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
     <span class="ep-role" aria-hidden="true">Role<i></i></span>
     <div class="cont ep-abre-in">
       <div>
@@ -148,7 +148,7 @@
         <a class="botao botao-escuro" data-ep style="--d:4" href="https://wa.me/5511933085258?text=Ol%C3%A1!%20Vi%20o%20Moradas%20das%20Roseiras%20II%20no%20site%20da%20DPR%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com a DPR</a>
       </div>
       <figure>
-        <div class="ep-revela ep-arco ep-inclina ep-intro-foto"><img src="/fotos/emp/moradas-academia.webp" alt="" loading="lazy"></div>
+        <div class="ep-revela ep-arco ep-par ep-intro-foto"><img src="/fotos/emp/moradas-academia.webp" alt="" loading="lazy"></div>
         <figcaption class="legenda">Imagem ilustrativa</figcaption>
       </figure>
     </div>
@@ -162,9 +162,9 @@
         <p data-ep style="--d:1">O Moradas das Roseiras II reúne uma área de lazer completa, com quadra, academia ao ar livre, salão de festas e biblioteca, portaria 24 horas e forte potencial de valorização imobiliária.</p>
       </div>
       <ol class="ep-dif-grade">
-        <li><div class="ep-revela ep-arco ep-inclina ep-dif-foto" style="--d:0"><img src="/fotos/emp/moradas-quadra.webp" alt="Quadra e lazer" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:1"><span class="n">01</span><h3>Quadra e lazer</h3><p>Quadra poliesportiva e espaços de convivência para o esporte, o descanso e o lazer de toda a família.</p></div></li>
-        <li><div class="ep-revela ep-arco ep-inclina ep-dif-foto" style="--d:1"><img src="/fotos/emp/moradas-academia.webp" alt="Academia ao ar livre" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:2"><span class="n">02</span><h3>Academia ao ar livre</h3><p>Equipamentos para treino e bem-estar em pleno ambiente aberto, incentivando uma rotina mais saudável.</p></div></li>
-        <li><div class="ep-revela ep-arco ep-inclina ep-dif-foto" style="--d:2"><img src="/fotos/emp/moradas-portaria-900.webp" alt="Portaria 24 h e segurança" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:3"><span class="n">03</span><h3>Portaria 24 h e segurança</h3><p>Acesso controlado e monitoramento para mais proteção e tranquilidade no dia a dia dos moradores.</p></div></li>
+        <li><div class="ep-revela ep-arco ep-par ep-dif-foto" style="--d:0"><img src="/fotos/emp/moradas-quadra.webp" alt="Quadra e lazer" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:1"><span class="n">01</span><h3>Quadra e lazer</h3><p>Quadra poliesportiva e espaços de convivência para o esporte, o descanso e o lazer de toda a família.</p></div></li>
+        <li><div class="ep-revela ep-arco ep-par ep-dif-foto" style="--d:1"><img src="/fotos/emp/moradas-academia.webp" alt="Academia ao ar livre" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:2"><span class="n">02</span><h3>Academia ao ar livre</h3><p>Equipamentos para treino e bem-estar em pleno ambiente aberto, incentivando uma rotina mais saudável.</p></div></li>
+        <li><div class="ep-revela ep-arco ep-par ep-dif-foto" style="--d:2"><img src="/fotos/emp/moradas-portaria-900.webp" alt="Portaria 24 h e segurança" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:3"><span class="n">03</span><h3>Portaria 24 h e segurança</h3><p>Acesso controlado e monitoramento para mais proteção e tranquilidade no dia a dia dos moradores.</p></div></li>
       </ol>
     </div>
   </section>
@@ -191,17 +191,6 @@
         <div data-ep><span class="rotulo">Galeria</span><h2 id="ep-gal-t">Projeto e obra do Moradas das Roseiras II</h2></div>
         <p data-ep style="--d:1">Acompanhe a obra no terreno em Itapevi e conheça as perspectivas 3D: torres, fachada, lazer e convivência.</p>
       </div>
-    </div>
-    <!-- passeio 3D pelas fotos (assets/emp-tunel.js); sem WebGL fica o mosaico abaixo -->
-    <div class="ep-tunel">
-      <div class="ep-tunel-fixo">
-        <canvas aria-hidden="true"></canvas>
-        <span class="ep-tunel-dica" aria-hidden="true">Role para caminhar · mova o mouse para olhar</span>
-        <div class="ep-tunel-ui" aria-live="polite"><span class="ep-tunel-num">01 / 08</span><b class="ep-tunel-nome">O terreno em obra</b><span class="legenda ep-tunel-leg">Foto real · obra</span></div>
-        <button class="botao botao-escuro ep-tunel-amp" type="button" data-galeria="esta" data-i="0">Ampliar foto</button>
-      </div>
-    </div>
-    <div class="cont">
       <ul class="ep-mosaico">
         <li class="t-g"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="0" aria-label="Ampliar: O terreno em obra"><span class="ep-revela" style="--d:0"><img src="/fotos/emp/moradas-obra-1.webp" alt="O terreno em obra" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">O terreno em obra</span></button></li>
         <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="1" aria-label="Ampliar: O terreno em obra"><span class="ep-revela" style="--d:1"><img src="/fotos/emp/moradas-obra-2.webp" alt="O terreno em obra" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">O terreno em obra</span></button></li>
@@ -217,7 +206,8 @@
   </section>
 
   <!-- 7. localizacao -->
-  <section class="ep-local" aria-labelledby="ep-local-t">
+  <section class="ep-local" data-semente="7.4" aria-labelledby="ep-local-t">
+    <canvas class="ep-curvas" aria-hidden="true"></canvas>
     <div class="cont ep-local-grade">
       <div>
         <span class="rotulo" data-ep>Localização</span>
@@ -226,7 +216,7 @@
         <ul class="ep-local-lugares" data-ep style="--d:3"><li>Itapevi</li><li>Grande São Paulo</li><li>Faixa 1</li><li>Obra em andamento</li></ul>
       </div>
       <figure>
-        <div class="ep-revela ep-arco ep-inclina ep-local-foto"><img src="/fotos/emp/moradas-portaria.webp" alt="" loading="lazy"></div>
+        <div class="ep-revela ep-arco ep-par ep-local-foto"><img src="/fotos/emp/moradas-portaria.webp" alt="" loading="lazy"></div>
         <figcaption class="legenda">Imagem ilustrativa</figcaption>
       </figure>
     </div>
