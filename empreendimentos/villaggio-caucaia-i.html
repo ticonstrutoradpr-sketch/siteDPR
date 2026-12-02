@@ -184,27 +184,30 @@
     </div>
   </section>
 
-  <!-- 6. galeria em mosaico; clique abre a foto ampliada naquela foto (assets/dpr.js) -->
+  <!-- 6. galeria em slide (02/12: ela nao quis todas as fotos de uma vez): cada foto nova entra em faixas verticais
+       que sobem uma a uma, como a cortina do menu; ao lado numero, nome, setas e uma barrinha por foto.
+       Clique na foto abre a foto ampliada (assets/dpr.js, pelo data-galeria). Montado por assets/emp.js. -->
   <section class="ep-gal" aria-labelledby="ep-gal-t">
     <div class="cont">
       <div class="ep-cab">
         <div data-ep><span class="rotulo">Galeria</span><h2 id="ep-gal-t">Veja os espaços do Villaggio Caucaia I</h2></div>
         <p data-ep style="--d:1">Fotos reais da casa entregue, fachadas, áreas externas e detalhes do empreendimento.</p>
       </div>
-      <ul class="ep-mosaico">
-        <li class="t-g"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="0" aria-label="Ampliar: Cozinha"><span class="ep-revela" style="--d:0"><img src="/fotos/obras/entregue-cozinha.webp" alt="Cozinha" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Cozinha</span></button></li>
-        <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="1" aria-label="Ampliar: Armários da cozinha"><span class="ep-revela" style="--d:1"><img src="/fotos/obras/entregue-cozinha-2.webp" alt="Armários da cozinha" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Armários da cozinha</span></button></li>
-        <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="2" aria-label="Ampliar: Sala integrada"><span class="ep-revela" style="--d:2"><img src="/fotos/emp/caucaia1-entregue-sala.webp" alt="Sala integrada" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Sala integrada</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="3" aria-label="Ampliar: Quarto"><span class="ep-revela" style="--d:0"><img src="/fotos/obras/entregue-quarto.webp" alt="Quarto" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Quarto</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="4" aria-label="Ampliar: Segundo quarto"><span class="ep-revela" style="--d:1"><img src="/fotos/emp/caucaia1-entregue-quarto2.webp" alt="Segundo quarto" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Segundo quarto</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="5" aria-label="Ampliar: Banheiro"><span class="ep-revela" style="--d:2"><img src="/fotos/obras/entregue-banheiro.webp" alt="Banheiro" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Banheiro</span></button></li>
-        <li class="t-g"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="6" aria-label="Ampliar: Villaggio Caucaia I"><span class="ep-revela" style="--d:0"><img src="/fotos/obras/casas-projeto-900.webp" alt="Villaggio Caucaia I" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Villaggio Caucaia I</span></button></li>
-        <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="7" aria-label="Ampliar: Fachada"><span class="ep-revela" style="--d:1"><img src="/fotos/emp/caucaia1-rua-900.webp" alt="Fachada" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Fachada</span></button></li>
-        <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="8" aria-label="Ampliar: A casa"><span class="ep-revela" style="--d:2"><img src="/fotos/emp/caucaia1-casa-900.webp" alt="A casa" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">A casa</span></button></li>
-        <li class="t-h"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="9" aria-label="Ampliar: Área de serviço"><span class="ep-revela" style="--d:0"><img src="/fotos/emp/caucaia1-servico-900.webp" alt="Área de serviço" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Área de serviço</span></button></li>
-        <li class="t-h"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="10" aria-label="Ampliar: Área de lazer"><span class="ep-revela" style="--d:1"><img src="/fotos/obras/projeto-playground-900.webp" alt="Área de lazer" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Área de lazer</span></button></li>
-      </ul>
-      <p class="legenda ep-gal-nota">Imagens de projeto são ilustrativas. Fotos reais estão indicadas ao ampliar.</p>
+      <div class="ep-slide" data-ep style="--n:11" role="region" aria-roledescription="carrossel" aria-label="Fotos do Villaggio Caucaia I">
+        <button class="ep-slide-palco" type="button" data-galeria="esta" data-i="0" aria-label="Ampliar: Cozinha">
+          <span class="ep-slide-camada"><img src="/fotos/obras/entregue-cozinha.webp" alt="Cozinha"></span>
+        </button>
+        <div class="ep-slide-lado">
+          <p class="ep-slide-num" aria-hidden="true"><span class="ep-slide-atual">01</span><small>/ 11</small></p>
+          <p class="ep-slide-txt" aria-live="polite"><b class="ep-slide-nome">Cozinha</b><span class="legenda ep-slide-leg">Foto real · obra entregue</span></p>
+          <div class="ep-slide-setas">
+            <button class="ep-slide-seta" type="button" data-dir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button class="ep-slide-seta" type="button" data-dir="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <ol class="ep-slide-barras" aria-hidden="true"><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol>
+        </div>
+      </div>
+      <p class="legenda ep-gal-nota">Imagens de projeto são ilustrativas. Fotos reais estão indicadas na legenda.</p>
     </div>
   </section>
 

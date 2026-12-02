@@ -184,24 +184,30 @@
     </div>
   </section>
 
-  <!-- 6. galeria em mosaico; clique abre a foto ampliada naquela foto (assets/dpr.js) -->
+  <!-- 6. galeria em slide (02/12: ela nao quis todas as fotos de uma vez): cada foto nova entra em faixas verticais
+       que sobem uma a uma, como a cortina do menu; ao lado numero, nome, setas e uma barrinha por foto.
+       Clique na foto abre a foto ampliada (assets/dpr.js, pelo data-galeria). Montado por assets/emp.js. -->
   <section class="ep-gal" aria-labelledby="ep-gal-t">
     <div class="cont">
       <div class="ep-cab">
         <div data-ep><span class="rotulo">Galeria</span><h2 id="ep-gal-t">Projeto e obra do Moradas das Roseiras II</h2></div>
         <p data-ep style="--d:1">Acompanhe a obra no terreno em Itapevi e conheça as perspectivas 3D: torres, fachada, lazer e convivência.</p>
       </div>
-      <ul class="ep-mosaico">
-        <li class="t-g"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="0" aria-label="Ampliar: O terreno em obra"><span class="ep-revela" style="--d:0"><img src="/fotos/emp/moradas-obra-1.webp" alt="O terreno em obra" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">O terreno em obra</span></button></li>
-        <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="1" aria-label="Ampliar: O terreno em obra"><span class="ep-revela" style="--d:1"><img src="/fotos/emp/moradas-obra-2.webp" alt="O terreno em obra" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">O terreno em obra</span></button></li>
-        <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="2" aria-label="Ampliar: Terraplenagem"><span class="ep-revela" style="--d:2"><img src="/fotos/emp/moradas-obra-3.webp" alt="Terraplenagem" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Terraplenagem</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="3" aria-label="Ampliar: Torres"><span class="ep-revela" style="--d:0"><img src="/fotos/emp/moradas-torres-900.webp" alt="Torres" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Torres</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="4" aria-label="Ampliar: Quadra"><span class="ep-revela" style="--d:1"><img src="/fotos/emp/moradas-quadra.webp" alt="Quadra" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Quadra</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="5" aria-label="Ampliar: Academia ao ar livre"><span class="ep-revela" style="--d:2"><img src="/fotos/emp/moradas-academia.webp" alt="Academia ao ar livre" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Academia ao ar livre</span></button></li>
-        <li class="t-h"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="6" aria-label="Ampliar: Salão de festas"><span class="ep-revela" style="--d:0"><img src="/fotos/emp/moradas-salao.webp" alt="Salão de festas" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Salão de festas</span></button></li>
-        <li class="t-h"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="7" aria-label="Ampliar: Biblioteca"><span class="ep-revela" style="--d:1"><img src="/fotos/emp/moradas-biblioteca.webp" alt="Biblioteca" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Biblioteca</span></button></li>
-      </ul>
-      <p class="legenda ep-gal-nota">Imagens de projeto são ilustrativas. Fotos reais estão indicadas ao ampliar.</p>
+      <div class="ep-slide" data-ep style="--n:8" role="region" aria-roledescription="carrossel" aria-label="Fotos do Moradas das Roseiras II">
+        <button class="ep-slide-palco" type="button" data-galeria="esta" data-i="0" aria-label="Ampliar: O terreno em obra">
+          <span class="ep-slide-camada"><img src="/fotos/emp/moradas-obra-1.webp" alt="O terreno em obra"></span>
+        </button>
+        <div class="ep-slide-lado">
+          <p class="ep-slide-num" aria-hidden="true"><span class="ep-slide-atual">01</span><small>/ 08</small></p>
+          <p class="ep-slide-txt" aria-live="polite"><b class="ep-slide-nome">O terreno em obra</b><span class="legenda ep-slide-leg">Foto real · obra</span></p>
+          <div class="ep-slide-setas">
+            <button class="ep-slide-seta" type="button" data-dir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button class="ep-slide-seta" type="button" data-dir="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <ol class="ep-slide-barras" aria-hidden="true"><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol>
+        </div>
+      </div>
+      <p class="legenda ep-gal-nota">Imagens de projeto são ilustrativas. Fotos reais estão indicadas na legenda.</p>
     </div>
   </section>
 

@@ -184,30 +184,30 @@
     </div>
   </section>
 
-  <!-- 6. galeria em mosaico; clique abre a foto ampliada naquela foto (assets/dpr.js) -->
+  <!-- 6. galeria em slide (02/12: ela nao quis todas as fotos de uma vez): cada foto nova entra em faixas verticais
+       que sobem uma a uma, como a cortina do menu; ao lado numero, nome, setas e uma barrinha por foto.
+       Clique na foto abre a foto ampliada (assets/dpr.js, pelo data-galeria). Montado por assets/emp.js. -->
   <section class="ep-gal" aria-labelledby="ep-gal-t">
     <div class="cont">
       <div class="ep-cab">
         <div data-ep><span class="rotulo">Galeria</span><h2 id="ep-gal-t">Visualize cada detalhe do projeto</h2></div>
         <p data-ep style="--d:1">Confira perspectivas externas, áreas de lazer, ambientes internos e espaços de convivência do Villaggio Caucaia II.</p>
       </div>
-      <ul class="ep-mosaico">
-        <li class="t-g"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="0" aria-label="Ampliar: Centro comercial e portaria"><span class="ep-revela" style="--d:0"><img src="/fotos/caucaia2/centro-portaria-900.webp" alt="Centro comercial e portaria" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Centro comercial e portaria</span></button></li>
-        <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="1" aria-label="Ampliar: Centro comercial"><span class="ep-revela" style="--d:1"><img src="/fotos/caucaia2/centro-comercial-900.webp" alt="Centro comercial" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Centro comercial</span></button></li>
-        <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="2" aria-label="Ampliar: Piscina com borda infinita"><span class="ep-revela" style="--d:2"><img src="/fotos/caucaia2/piscina-900.webp" alt="Piscina com borda infinita" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Piscina com borda infinita</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="3" aria-label="Ampliar: Lareira externa"><span class="ep-revela" style="--d:0"><img src="/fotos/caucaia2/lareira-900.webp" alt="Lareira externa" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Lareira externa</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="4" aria-label="Ampliar: Quadra poliesportiva"><span class="ep-revela" style="--d:1"><img src="/fotos/caucaia2/quadra-900.webp" alt="Quadra poliesportiva" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Quadra poliesportiva</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="5" aria-label="Ampliar: Academia ao ar livre"><span class="ep-revela" style="--d:2"><img src="/fotos/caucaia2/academia-900.webp" alt="Academia ao ar livre" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Academia ao ar livre</span></button></li>
-        <li class="t-g"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="6" aria-label="Ampliar: Espaço gourmet"><span class="ep-revela" style="--d:0"><img src="/fotos/caucaia2/gourmet-900.webp" alt="Espaço gourmet" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Espaço gourmet</span></button></li>
-        <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="7" aria-label="Ampliar: Brinquedoteca"><span class="ep-revela" style="--d:1"><img src="/fotos/caucaia2/brinquedoteca-900.webp" alt="Brinquedoteca" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Brinquedoteca</span></button></li>
-        <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="8" aria-label="Ampliar: Espaço pet"><span class="ep-revela" style="--d:2"><img src="/fotos/caucaia2/pet-900.webp" alt="Espaço pet" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Espaço pet</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="9" aria-label="Ampliar: Parede de escalada"><span class="ep-revela" style="--d:0"><img src="/fotos/caucaia2/escalada-900.webp" alt="Parede de escalada" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Parede de escalada</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="10" aria-label="Ampliar: Lounge com lareira"><span class="ep-revela" style="--d:1"><img src="/fotos/caucaia2/lounge-900.webp" alt="Lounge com lareira" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Lounge com lareira</span></button></li>
-        <li class="t-p"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="11" aria-label="Ampliar: Jardim e redário"><span class="ep-revela" style="--d:2"><img src="/fotos/caucaia2/redario-900.webp" alt="Jardim e redário" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Jardim e redário</span></button></li>
-        <li class="t-h"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="12" aria-label="Ampliar: Coworking"><span class="ep-revela" style="--d:0"><img src="/fotos/caucaia2/coworking-900.webp" alt="Coworking" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Coworking</span></button></li>
-        <li class="t-h"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="13" aria-label="Ampliar: Jardim"><span class="ep-revela" style="--d:1"><img src="/fotos/caucaia2/jardim-900.webp" alt="Jardim" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Jardim</span></button></li>
-      </ul>
-      <p class="legenda ep-gal-nota">Imagens de projeto são ilustrativas. Fotos reais estão indicadas ao ampliar.</p>
+      <div class="ep-slide" data-ep style="--n:14" role="region" aria-roledescription="carrossel" aria-label="Fotos do Villaggio Caucaia II">
+        <button class="ep-slide-palco" type="button" data-galeria="esta" data-i="0" aria-label="Ampliar: Centro comercial e portaria">
+          <span class="ep-slide-camada"><img src="/fotos/caucaia2/centro-portaria.webp" alt="Centro comercial e portaria"></span>
+        </button>
+        <div class="ep-slide-lado">
+          <p class="ep-slide-num" aria-hidden="true"><span class="ep-slide-atual">01</span><small>/ 14</small></p>
+          <p class="ep-slide-txt" aria-live="polite"><b class="ep-slide-nome">Centro comercial e portaria</b><span class="legenda ep-slide-leg">Projeto · imagem ilustrativa</span></p>
+          <div class="ep-slide-setas">
+            <button class="ep-slide-seta" type="button" data-dir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button class="ep-slide-seta" type="button" data-dir="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <ol class="ep-slide-barras" aria-hidden="true"><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol>
+        </div>
+      </div>
+      <p class="legenda ep-gal-nota">Imagens de projeto são ilustrativas. Fotos reais estão indicadas na legenda.</p>
     </div>
   </section>
 
