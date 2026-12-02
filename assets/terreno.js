@@ -82,6 +82,33 @@
   (function gira(agora) { if ((vendo || !ultimo) && agora - ultimo > 100) { ultimo = agora; curvas(agora); } if (!calmo) requestAnimationFrame(gira); })(performance.now());
   window.addEventListener('resize', function () { mede(); curvas(performance.now()); });
 
+  /* (02/12, "faca mais realista, e tire aquela forma de porta"): a casa em 3D real do menu (assets/casa3d.js), solta
+     na pagina, se construindo em loop: terreno vazio, paredes, telhado, luzes acesas. O desenho em linha acima fica
+     de reserva (sem WebGL ou com menos movimento). */
+  var tres = false, arcoEl = fig.querySelector('.td-arco');
+  var NOMES3D = ['Terreno', 'Obra', 'Telhado', 'Chave'];
+  function etapa3d(pz) {
+    var n = pz <= 0 || pz >= .94 ? 0 : pz < .4 ? 1 : pz < .62 ? 2 : 3;
+    etapas.forEach(function (li, k) { li.classList.toggle('atual', k === n); li.classList.toggle('foi', k < n); });
+  }
+  if (!calmo && 'IntersectionObserver' in window) {
+    var perto = new IntersectionObserver(function (es) {
+      if (!es.some(function (en) { return en.isIntersecting; })) return;
+      perto.disconnect();
+      import('/assets/casa3d.js').then(function (m) {
+        svg.setAttribute('data-modo', 'como-funciona');
+        m.inicia({ painel: fig, lado: arcoEl, svg: svg, loopMs: 9000, loopAtraso: .16, raio: 62, aoQuadro: etapa3d });
+        if (!arcoEl.classList.contains('tem-3d')) return;
+        tres = true; clearTimeout(relogio); fig.classList.remove('td-some');
+        fig.classList.add('td-3d');
+        etapas.forEach(function (li, k) { li.textContent = NOMES3D[k]; });
+        fig.setAttribute('aria-label', 'Casa em 3D sendo construída no terreno: paredes, telhado e luzes acesas');
+        if (vendo) fig.classList.add('aberto');
+      }).catch(function () {});
+    }, { rootMargin: '80% 0px' });
+    perto.observe(fig);
+  }
+
   /* as etapas: 1 terreno, 2 projeto, 3 obra, 4 chave; depois descansa e recomeca */
   var e = 0, relogio = null;
   function poeEtapa(n) {
@@ -90,7 +117,7 @@
   }
   function ciclo() {
     clearTimeout(relogio);
-    if (!vendo) return;
+    if (!vendo || tres) return;
     if (e < 4) { poeEtapa(e + 1); relogio = setTimeout(ciclo, e === 4 ? 4200 : 2300); }
     else { fig.classList.add('td-some'); relogio = setTimeout(function () { fig.classList.remove('td-some'); poeEtapa(0); relogio = setTimeout(ciclo, 700); }, 900); }
   }
@@ -98,6 +125,7 @@
   new IntersectionObserver(function (es) {
     es.forEach(function (en) {
       vendo = en.isIntersecting;
+      if (tres) { fig.classList.toggle('aberto', vendo); return; }
       if (vendo && !relogio) { relogio = setTimeout(ciclo, 500); }
       else if (vendo && e === 0) ciclo();
       if (!vendo) { clearTimeout(relogio); relogio = null; }

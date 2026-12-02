@@ -271,7 +271,11 @@ export function inicia(o) {
 
     var bChao = suave((ta - .3) / .8), bPar = suave((ta - .6) / 1.2), bTel = suave((ta - 1.4) / 1), bArv = suave((ta - 1.6) / .9);
     if (modo === 'como-funciona') {
-      var pz = ((agora - inicioLoop) / 4200) % 1;
+      /* o.loopMs e o.loopAtraso (02/12, secao do terreno na home): loop mais lento, com o terreno vazio no comeco;
+         o menu nao passa nada e fica como era (4,2 s, sem atraso) */
+      var pz = ((agora - inicioLoop) / (o.loopMs || 4200)) % 1, atr = o.loopAtraso || 0;
+      pz = pz < atr ? 0 : (pz - atr) / (1 - atr);
+      if (o.aoQuadro) o.aoQuadro(pz);
       bPar = Math.min(bPar, pz > .94 ? 0 : suave(pz / .38));
       bTel = Math.min(bTel, pz > .94 ? 0 : suave((pz - .4) / .18));
       atual.luz = pz > .62 && pz < .94 ? Math.min(1, (pz - .62) * 8) : 0;
@@ -297,7 +301,7 @@ export function inicia(o) {
     });
 
     cxm += (mx - cxm) * k * .8; cym += (my - cym) * k * .8;
-    var az = .8 + cxm * .26, el = .44 - cym * .08, raio = 52;
+    var az = .8 + cxm * .26, el = .44 - cym * .08, raio = o.raio || 52;
     cam.position.set(Math.sin(az) * Math.cos(el) * raio, Math.sin(el) * raio + 1, Math.cos(az) * Math.cos(el) * raio);
     cam.lookAt(0, 1.4 + Math.sin(agora / 2200) * .08, .4);
     r.render(cena, cam);

@@ -364,8 +364,14 @@ body.sem-cartao .zap { opacity: 1; pointer-events: auto; }
 .terreno-lista li:last-child { border-bottom: 1px solid var(--linha-clara); }
 /* (02/12) no lugar da foto do terreno: desenho fino no arco (assets/terreno.js), terreno -> projeto -> obra -> chave */
 .terreno-desenho { margin: 0; }
-.td-arco { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; overflow: hidden; background: var(--papel); }
+/* sem a moldura em arco (ela: "tire aquela forma de porta"): a area e solta, com as bordas esfumadas */
+.td-arco { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: transparent;
+  -webkit-mask-image: radial-gradient(ellipse 70% 68% at 50% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 70% 68% at 50% 52%, #000 62%, transparent 100%); }
 .td-arco canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* casa 3D (assets/casa3d.js) por cima; a reserva em linha some */
+.terreno-desenho .td-arco .casa3d { height: 100%; opacity: 0; transition: opacity 1s; -webkit-mask-image: none; mask-image: none; }
+.terreno-desenho.aberto .td-arco .casa3d { opacity: 1; }
+.terreno-desenho.td-3d .td-arco > canvas:not(.casa3d), .terreno-desenho.td-3d .td-arco > svg { display: none; }
 .td-arco svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .8s var(--ease); }
 .terreno-desenho.td-some svg { opacity: 0; }
 .td-arco path { fill: none; stroke: var(--areia-escura); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.65, 0, .25, 1), opacity .8s; }
