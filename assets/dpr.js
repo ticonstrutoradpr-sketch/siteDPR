@@ -167,6 +167,53 @@
   if (pnav) pnav.addEventListener('mouseleave', fraseAtual);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && painel && painel.classList.contains('aberto')) { menu(false); botao.focus(); } });
 
+  /* (02/12) formulario "Voce ja tem o terreno?": confere os campos e abre o WhatsApp da DPR com a mensagem pronta */
+  var tf = $('.terreno-form');
+  if (tf) {
+    var tfAviso = $('.tf-aviso', tf);
+    var mascara = function (v) {
+      var d = v.replace(/\D/g, '').slice(0, 11);
+      if (d.length <= 2) return d.length ? '(' + d : '';
+      if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+      if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+      return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    };
+    tf.zap.addEventListener('input', function () { tf.zap.value = mascara(tf.zap.value); });
+    tf.addEventListener('input', function (e) { if (e.target.classList) e.target.classList.remove('erro'); if (!tfAviso.hidden && !$$('.erro', tf).length) tfAviso.hidden = true; });
+    tf.addEventListener('change', function () { if (!tfAviso.hidden && !$$('.erro', tf).length) tfAviso.hidden = true; });
+    tf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var falta = [], primeiro = null;
+      var marca = function (el, txt) { el.classList.add('erro'); falta.push(txt); if (!primeiro) primeiro = el; };
+      $$('.erro', tf).forEach(function (el) { el.classList.remove('erro'); });
+      if (tf.nome.value.trim().length < 2) marca(tf.nome, 'seu nome');
+      if (tf.zap.value.replace(/\D/g, '').length < 10) marca(tf.zap, 'um WhatsApp com DDD');
+      if (tf.local.value.trim().length < 3) marca(tf.local, 'onde fica o terreno');
+      var escr = $('input[name="escritura"]:checked', tf);
+      if (!escr) { falta.push('a situação do terreno'); if (!primeiro) primeiro = $('input[name="escritura"]', tf); }
+      if (!tf.renda.value) marca(tf.renda, 'a renda da família');
+      if (falta.length) {
+        if (primeiro) primeiro.focus();
+        /* o aviso vai depois do focus: o blur do campo anterior dispara eventos que limpariam o aviso */
+        tfAviso.textContent = 'Falta preencher: ' + falta.join(', ') + '.';
+        tfAviso.hidden = false;
+        return;
+      }
+      tfAviso.hidden = true;
+      var linhas = [
+        'Olá! Vim pelo site da DPR. Tenho um terreno e quero construir.',
+        '',
+        'Nome: ' + tf.nome.value.trim(),
+        'WhatsApp: ' + tf.zap.value.trim(),
+        'Onde fica o terreno: ' + tf.local.value.trim(),
+        'Situação do terreno: ' + escr.value,
+        'Renda da família: ' + tf.renda.value
+      ];
+      if (tf.msg.value.trim()) linhas.push('', tf.msg.value.trim());
+      window.open('https://wa.me/' + tf.getAttribute('data-zap') + '?text=' + encodeURIComponent(linhas.join('\n')), '_blank', 'noopener');
+    });
+  }
+
   /* foto ampliada: galeria de cada obra */
   var amp = $('.ampliada'), galerias = {};
   try { galerias = JSON.parse(($('#galerias') || {}).textContent || '{}'); } catch (e) { galerias = {}; }
