@@ -32,6 +32,7 @@
 <script src="/assets/midia.js" defer></script>
 <script src="/assets/camadas.js" defer></script>
 <script src="/assets/depo.js" defer></script>
+<script src="/assets/terreno.js" defer></script>
 </head>
 <body>
 
@@ -361,9 +362,10 @@
 
   <section class="sec terreno" id="terreno" aria-labelledby="titulo-terreno">
     <div class="cont terreno-in">
-      <figure class="terreno-foto" data-revela>
-        <div class="arco-moldura"><img src="/fotos/obras/terreno-900.webp" alt="Vista aérea de terreno com mata e campo" loading="lazy" width="900" height="600"></div>
-        <figcaption class="legenda">Imagem ilustrativa</figcaption>
+      <!-- (02/12) no lugar da foto: o terreno vira casa em quatro etapas, desenho fino no arco (assets/terreno.js) -->
+      <figure class="terreno-foto terreno-desenho" data-revela data-etapa="0" role="img" aria-label="Desenho de um lote que vira projeto, obra e casa pronta">
+        <div class="td-arco"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 400 500" aria-hidden="true"></svg></div>
+        <ol class="td-etapas" aria-hidden="true"><li>Terreno</li><li>Projeto</li><li>Obra</li><li>Chave</li></ol>
       </figure>
       <div class="terreno-texto" data-revela style="--d:1">
         <span class="rotulo">Construa no seu terreno</span>
