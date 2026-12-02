@@ -24,12 +24,25 @@
 .ep-par img { will-change: transform; }
 
 /* ---------- 1. abertura: foto em tela cheia ---------- */
-.ep-abre { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: var(--marfim); background: var(--grafite); }
-.ep-abre-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--ep-desce, 0px)) scale(1.02); }
-.js .ep-abre-foto { animation: ep-assenta 2.8s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes ep-assenta { from { transform: scale(1.14); filter: brightness(.7); } }
-.ep-abre::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(26, 25, 24, .38) 0%, rgba(26, 25, 24, 0) 26%, rgba(26, 25, 24, 0) 48%, rgba(26, 25, 24, .58) 100%); }
+/* 3a versao (02/12, "muito basico, quero imersivo"): a abertura fica presa um pouco; a camera avanca para dentro da
+   foto ao rolar, a foto inclina com o mouse em profundidade e particulas de luz flutuam na frente */
+.ep-abre { position: relative; height: 175svh; color: var(--marfim); background: var(--grafite); }
+.ep-abre-fixo { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; perspective: 1400px; }
+.ep-abre-cena { position: absolute; inset: -5%; }
+.js .ep-abre-cena { animation: ep-assenta 2.8s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes ep-assenta { from { transform: scale(1.16); filter: brightness(.6) blur(4px); } }
+.ep-abre-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform;
+  transform: rotateX(var(--hrx, 0deg)) rotateY(var(--hry, 0deg)) translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(var(--hz, 1)); }
+.ep-luzes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+.ep-abre-fixo::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, rgba(26, 25, 24, 0) 55%, rgba(26, 25, 24, calc(.25 + var(--hv, 0) * .35)) 100%),
+    linear-gradient(180deg, rgba(26, 25, 24, .38) 0%, rgba(26, 25, 24, 0) 26%, rgba(26, 25, 24, 0) 48%, rgba(26, 25, 24, .58) 100%); }
+.ep-role { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; color: var(--marfim); opacity: calc(1 - var(--hp, 0) * 6);
+  font: 500 11px/1 var(--titulo); letter-spacing: .2em; text-transform: uppercase; }
+.ep-role i { display: block; width: 1px; height: 40px; background: rgba(244, 241, 236, .35); position: relative; overflow: hidden; }
+.ep-role i::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--marfim); animation: ep-desce 1.8s cubic-bezier(.7, 0, .3, 1) infinite; }
+@keyframes ep-desce { to { top: 100%; } }
+.ep-abre-in { transform: translate3d(0, calc(var(--hp, 0) * -22vh), 0); opacity: calc(1 - var(--hp, 0) * 1.6); }
 .ep-abre-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(36px, 8vh, 84px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; }
 .ep-abre-rot { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font: 500 12px/1.4 var(--titulo); letter-spacing: .2em; text-transform: uppercase; color: rgba(244, 241, 236, .9); }
 .ep-abre-rot::before { content: ''; width: 36px; height: 1px; background: var(--areia); }
@@ -131,9 +144,41 @@
 .ep-prox-nome svg { flex: none; width: clamp(34px, 4.6vw, 70px); height: auto; transition: transform .7s var(--ease); }
 .ep-prox:hover .ep-prox-nome svg { transform: translateX(14px); }
 
+/* ---------- passeio 3D (assets/emp-tunel.js); sem WebGL fica o mosaico ---------- */
+.ep-tunel { display: none; position: relative; margin-top: clamp(30px, 6vh, 60px); }
+.ep-tunel-ok .ep-tunel { display: block; }
+.ep-tunel-ok .ep-mosaico, .ep-tunel-ok .ep-gal-nota { display: none; }
+.ep-tunel-fixo { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--marfim); }
+.ep-tunel canvas { display: block; width: 100%; height: 100%; }
+.ep-tunel-ui { position: absolute; left: var(--margem); bottom: clamp(24px, 6vh, 56px); display: grid; gap: 6px; pointer-events: none; }
+.ep-tunel-num { font: 300 clamp(28px, 3vw, 44px)/1 var(--titulo); letter-spacing: -.03em; color: var(--areia-escura); font-variant-numeric: tabular-nums; }
+.ep-tunel-nome { font: 400 clamp(20px, 1.8vw, 28px)/1.2 var(--titulo); letter-spacing: -.02em; }
+.ep-tunel-leg { color: var(--taupe); }
+.ep-tunel-ui.troca .ep-tunel-nome { animation: ep-troca .7s var(--ease); }
+@keyframes ep-troca { from { opacity: 0; transform: translateY(10px); } }
+.ep-tunel-amp { position: absolute; right: var(--margem); bottom: clamp(24px, 6vh, 56px); }
+.ep-tunel-dica { position: absolute; left: 50%; top: calc(var(--topo) + 20px); transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(244, 241, 236, .9);
+  font: 500 11px/1 var(--titulo); letter-spacing: .16em; text-transform: uppercase; color: var(--taupe); white-space: nowrap; transition: opacity .6s; pointer-events: none; }
+
+/* ---------- fotos em arco que inclinam com o mouse (emp.js; so ponteiro fino) ---------- */
+.ep-inclina { transform: perspective(900px) rotateX(var(--irx, 0deg)) rotateY(var(--iry, 0deg)); }
+.js .ep-revela.ep-inclina { transition: clip-path 1.5s cubic-bezier(.77, 0, .18, 1) calc(var(--d, 0) * 120ms), transform .5s var(--ease); }
+.ep-inclina img { translate: var(--iix, 0px) var(--iiy, 0px); scale: 1.06; transition: translate .5s var(--ease); }
+
+/* ---------- cursor proprio: um circulo que vira "Ver" sobre as fotos ---------- */
+.ep-cursor { position: fixed; left: 0; top: 0; z-index: 250; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--areia-escura); pointer-events: none;
+  display: grid; place-items: center; color: var(--marfim); font: 500 0px/1 var(--titulo); letter-spacing: .12em; text-transform: uppercase; opacity: 0;
+  transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), font-size .25s, opacity .3s, background .3s; }
+.ep-cursor.mostra { opacity: .9; }
+.ep-cursor-ver .ep-cursor { width: 78px; height: 78px; margin: -39px 0 0 -39px; font-size: 11px; background: rgba(26, 25, 24, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
 /* ---------- celular ---------- */
 @media (max-width: 899px) {
+  .ep-abre { height: 150svh; }
   .ep-abre-in { grid-template-columns: 1fr; gap: 22px; }
+  .ep-tunel-ui { right: var(--margem); bottom: 92px; }
+  .ep-tunel-amp { left: var(--margem); right: auto; bottom: 30px; }
+  .ep-cursor { display: none; }
   .ep-abre-lado { justify-items: start; text-align: left; grid-auto-flow: column; justify-content: space-between; align-items: center; }
   .ep-intro-grade, .ep-cab, .ep-local-grade { grid-template-columns: 1fr; }
   .ep-intro-foto { height: 64vh; }
@@ -154,5 +199,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-ep], .js .ep-revela, .js .ep-revela img, .js .ep-abre h1 .l > span { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; animation: none !important; }
-  .js .ep-abre-foto, .js .ep-abre-rot, .js .ep-abre-local, .js .ep-abre-lado { animation: none; }
+  .js .ep-abre-cena, .js .ep-abre-rot, .js .ep-abre-local, .js .ep-abre-lado { animation: none; }
+  .ep-abre { height: 100svh; }
+  .ep-luzes, .ep-cursor, .ep-role { display: none; }
 }

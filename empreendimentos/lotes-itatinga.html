@@ -119,7 +119,10 @@
 
   <!-- 1. abertura: foto em tela cheia que assenta devagar, o nome em letra fina subindo linha por linha -->
   <section class="ep-abre" aria-labelledby="ep-titulo">
-    <img class="ep-abre-foto" src="/fotos/obras/terreno.webp" srcset="/fotos/obras/terreno-900.webp 900w, /fotos/obras/terreno.webp 1600w" sizes="100vw" alt="Vista aérea da área dos Lotes Itatinga" fetchpriority="high">
+   <div class="ep-abre-fixo">
+    <div class="ep-abre-cena"><img class="ep-abre-foto" src="/fotos/obras/terreno.webp" srcset="/fotos/obras/terreno-900.webp 900w, /fotos/obras/terreno.webp 1600w" sizes="100vw" alt="Vista aérea da área dos Lotes Itatinga" fetchpriority="high"></div>
+    <canvas class="ep-luzes" aria-hidden="true"></canvas>
+    <span class="ep-role" aria-hidden="true">Role<i></i></span>
     <div class="cont ep-abre-in">
       <div>
         <p class="ep-abre-rot">Disponível</p>
@@ -131,6 +134,7 @@
         <a href="/#obras">Todos os empreendimentos</a>
       </div>
     </div>
+   </div>
   </section>
 
   <!-- 2. apresentacao: texto do site antigo e uma foto alta em arco -->
@@ -144,7 +148,7 @@
         <a class="botao botao-escuro" data-ep style="--d:4" href="https://wa.me/5511933085258?text=Ol%C3%A1!%20Vi%20o%20Lotes%20Itatinga%20no%20site%20da%20DPR%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar com a DPR</a>
       </div>
       <figure>
-        <div class="ep-revela ep-arco ep-intro-foto"><img src="/fotos/emp/lotes-aerea-2.webp" alt="" loading="lazy"></div>
+        <div class="ep-revela ep-arco ep-inclina ep-intro-foto"><img src="/fotos/emp/lotes-aerea-2.webp" alt="" loading="lazy"></div>
         <figcaption class="legenda">Imagem ilustrativa</figcaption>
       </figure>
     </div>
@@ -158,9 +162,9 @@
         <p data-ep style="--d:1">Lotes em uma região tranquila, com acesso fácil, potencial de valorização e condições pensadas para quem quer morar bem ou investir com visão de futuro.</p>
       </div>
       <ol class="ep-dif-grade">
-        <li><div class="ep-revela ep-arco ep-dif-foto" style="--d:0"><img src="/fotos/obras/terreno-900.webp" alt="Localização tranquila" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:1"><span class="n">01</span><h3>Localização tranquila</h3><p>Uma região calma, cercada por paisagem natural e ideal para quem busca construir com mais qualidade de vida.</p></div></li>
-        <li><div class="ep-revela ep-arco ep-dif-foto" style="--d:1"><img src="/fotos/emp/lotes-aerea-2-900.webp" alt="Acesso" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:2"><span class="n">02</span><h3>Acesso</h3><p>A localização oferece acesso prático ao centro de Itatinga, mantendo a tranquilidade de uma área mais reservada.</p></div></li>
-        <li><div class="ep-revela ep-arco ep-dif-foto" style="--d:2"><img src="/fotos/emp/lotes-aerea-3-900.webp" alt="Área dos terrenos" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:3"><span class="n">03</span><h3>Área dos terrenos</h3><p>Terrenos planos e prontos para construir, com excelente potencial de retorno e valorização futura.</p></div></li>
+        <li><div class="ep-revela ep-arco ep-inclina ep-dif-foto" style="--d:0"><img src="/fotos/obras/terreno-900.webp" alt="Localização tranquila" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:1"><span class="n">01</span><h3>Localização tranquila</h3><p>Uma região calma, cercada por paisagem natural e ideal para quem busca construir com mais qualidade de vida.</p></div></li>
+        <li><div class="ep-revela ep-arco ep-inclina ep-dif-foto" style="--d:1"><img src="/fotos/emp/lotes-aerea-2-900.webp" alt="Acesso" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:2"><span class="n">02</span><h3>Acesso</h3><p>A localização oferece acesso prático ao centro de Itatinga, mantendo a tranquilidade de uma área mais reservada.</p></div></li>
+        <li><div class="ep-revela ep-arco ep-inclina ep-dif-foto" style="--d:2"><img src="/fotos/emp/lotes-aerea-3-900.webp" alt="Área dos terrenos" loading="lazy"></div><div class="ep-dif-txt" data-ep style="--d:3"><span class="n">03</span><h3>Área dos terrenos</h3><p>Terrenos planos e prontos para construir, com excelente potencial de retorno e valorização futura.</p></div></li>
       </ol>
     </div>
   </section>
@@ -186,6 +190,17 @@
         <div data-ep><span class="rotulo">Galeria</span><h2 id="ep-gal-t">Conheça a área dos Lotes Itatinga</h2></div>
         <p data-ep style="--d:1">Imagens aéreas da área, do entorno e do potencial natural da região para investir ou construir.</p>
       </div>
+    </div>
+    <!-- passeio 3D pelas fotos (assets/emp-tunel.js); sem WebGL fica o mosaico abaixo -->
+    <div class="ep-tunel">
+      <div class="ep-tunel-fixo">
+        <canvas aria-hidden="true"></canvas>
+        <span class="ep-tunel-dica" aria-hidden="true">Role para caminhar · mova o mouse para olhar</span>
+        <div class="ep-tunel-ui" aria-live="polite"><span class="ep-tunel-num">01 / 03</span><b class="ep-tunel-nome">Vista aérea</b><span class="legenda ep-tunel-leg">Imagem ilustrativa</span></div>
+        <button class="botao botao-escuro ep-tunel-amp" type="button" data-galeria="esta" data-i="0">Ampliar foto</button>
+      </div>
+    </div>
+    <div class="cont">
       <ul class="ep-mosaico">
         <li class="t-g"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="0" aria-label="Ampliar: Vista aérea"><span class="ep-revela" style="--d:0"><img src="/fotos/obras/terreno-900.webp" alt="Vista aérea" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">Vista aérea</span></button></li>
         <li class="t-a"><button class="ep-foto-bt" type="button" data-galeria="esta" data-i="1" aria-label="Ampliar: A região"><span class="ep-revela" style="--d:1"><img src="/fotos/emp/lotes-aerea-2-900.webp" alt="A região" loading="lazy"></span><span class="ep-foto-nome" aria-hidden="true">A região</span></button></li>
@@ -205,7 +220,7 @@
         <ul class="ep-local-lugares" data-ep style="--d:3"><li>Itatinga</li><li>São Paulo</li><li>Terrenos planos</li><li>Valorização</li></ul>
       </div>
       <figure>
-        <div class="ep-revela ep-arco ep-local-foto"><img src="/fotos/obras/terreno.webp" alt="" loading="lazy"></div>
+        <div class="ep-revela ep-arco ep-inclina ep-local-foto"><img src="/fotos/obras/terreno.webp" alt="" loading="lazy"></div>
         <figcaption class="legenda">Imagem ilustrativa</figcaption>
       </figure>
     </div>
