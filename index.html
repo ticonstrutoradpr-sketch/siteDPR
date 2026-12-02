@@ -22,6 +22,7 @@
 <link rel="preload" as="image" href="/fotos/caucaia2/centro-comercial.webp" media="(min-width: 900px)">
 <link rel="stylesheet" href="/assets/dpr.css">
 <link rel="stylesheet" href="/assets/camadas.css">
+<link rel="stylesheet" href="/assets/depo.css">
 <script>document.documentElement.classList.add('js');</script>
 <!-- three.js para a casa 3D do menu (assets/casa3d.js, carregada so ao abrir o menu no computador) -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -30,6 +31,7 @@
 <script type="module" src="/assets/vitrine.js"></script>
 <script src="/assets/midia.js" defer></script>
 <script src="/assets/camadas.js" defer></script>
+<script src="/assets/depo.js" defer></script>
 </head>
 <body>
 
@@ -383,6 +385,33 @@
         </form>
       </div>
     </div>
+  </section>
+
+  <!-- depoimentos (02/12/2026): frase com palavras subindo, foto em arco que troca em faixas, nomes com barrinhas
+       de tempo (assets/depo.css e depo.js). TEXTOS ILUSTRATIVOS ate chegarem os relatos reais dos clientes. -->
+  <section class="depo" id="depoimentos" aria-labelledby="titulo-depo">
+    <div class="cont">
+      <div class="depo-grade">
+        <div>
+          <div class="depo-cab"><span class="rotulo">Quem já mora</span><h2 id="titulo-depo">Histórias que começaram <em>com uma chave.</em></h2></div>
+          <svg class="depo-aspas" viewBox="0 0 80 56" aria-hidden="true"><path pathLength="1" d="M34 4C16 10 6 22 6 36c0 9 6 16 14 16s13-6 13-13-5-12-12-12c-3 0-5 1-7 2"/><path pathLength="1" d="M76 4C58 10 48 22 48 36c0 9 6 16 14 16s13-6 13-13-5-12-12-12c-3 0-5 1-7 2"/></svg>
+          <p class="depo-frase" aria-live="polite">A gente pagava aluguel havia nove anos. A DPR explicou cada passo do financiamento, e no dia da chave as crianças escolheram o quarto antes mesmo de entrar na sala.</p>
+          <div class="depo-quem"><div><b>Família Souza</b><span>Villaggio Caucaia I · casa entregue</span></div></div>
+        </div>
+        <figure class="depo-lado">
+          <div class="depo-janela"><div class="depo-camada"><img src="/fotos/emp/caucaia1-entregue-sala.webp" alt="" loading="lazy"></div></div>
+          <figcaption class="legenda depo-janela-leg">Foto real · obra entregue</figcaption>
+        </figure>
+      </div>
+      <ol class="depo-nomes" style="--n:4">
+        <li><button type="button" aria-pressed="false"><i></i><b>Família Souza</b><small>Villaggio Caucaia I · casa entregue</small></button></li>
+        <li><button type="button" aria-pressed="false"><i></i><b>Ana e Ricardo</b><small>Construíram no próprio terreno · Cotia</small></button></li>
+        <li><button type="button" aria-pressed="false"><i></i><b>Juliana M.</b><small>Villaggio Caucaia II · compradora</small></button></li>
+        <li><button type="button" aria-pressed="false"><i></i><b>Marcos P.</b><small>Moradas das Roseiras II · primeiro imóvel</small></button></li>
+      </ol>
+      <p class="legenda depo-nota">Depoimentos ilustrativos, a substituir pelos relatos reais dos clientes.</p>
+    </div>
+    <script type="application/json" id="depo-dados">[{"nome":"Família Souza","local":"Villaggio Caucaia I · casa entregue","foto":"/fotos/emp/caucaia1-entregue-sala.webp","leg":"Foto real · obra entregue","texto":"A gente pagava aluguel havia nove anos. A DPR explicou cada passo do financiamento, e no dia da chave as crianças escolheram o quarto antes mesmo de entrar na sala."},{"nome":"Ana e Ricardo","local":"Construíram no próprio terreno · Cotia","foto":"/fotos/obras/terreno.webp","leg":"Imagem ilustrativa","texto":"O terreno estava parado havia anos. Numa conversa pelo WhatsApp entendemos o que faltava, e do projeto à obra sempre soubemos qual era o próximo passo."},{"nome":"Juliana M.","local":"Villaggio Caucaia II · compradora","foto":"/fotos/caucaia2/lounge.webp","leg":"Projeto · imagem ilustrativa","texto":"Escolhi pelo lazer e pelo centro comercial na porta de casa. O que me ganhou foi a atenção: nenhuma pergunta ficou sem resposta."},{"nome":"Marcos P.","local":"Moradas das Roseiras II · primeiro imóvel","foto":"/fotos/emp/moradas-torres.webp","leg":"Projeto · imagem ilustrativa","texto":"Achei que nunca ia ter um imóvel no meu nome. A equipe montou a documentação comigo e acompanhou cada etapa até a assinatura."}]</script>
   </section>
 
 </main>
