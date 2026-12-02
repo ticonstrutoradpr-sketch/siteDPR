@@ -19,7 +19,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(medeLateral);
   if (calmo) { var pl = document.querySelector('.entra-lado'); if (pl) pl.classList.remove('entra-lado'); }
   var itens = [].map.call(sec.querySelectorAll('.vit-dados li'), function (li) {
-    return { nome: li.getAttribute('data-nome'), info: li.getAttribute('data-info'), galeria: li.getAttribute('data-galeria'), foto: li.getAttribute('data-foto'),
+    return { nome: li.getAttribute('data-nome'), info: li.getAttribute('data-info'), galeria: li.getAttribute('data-galeria'), url: li.getAttribute('data-url'), foto: li.getAttribute('data-foto'),
       fundo: li.getAttribute('data-fundo'), anel: li.getAttribute('data-anel'), tinta: li.getAttribute('data-tinta') };
   });
   var N = itens.length;
@@ -101,8 +101,7 @@
     var troca = function () {
       montaAnel(it.nome);
       nomeTxt.textContent = it.nome; info.textContent = it.info;
-      ver.setAttribute('data-galeria', it.galeria);
-      ver.setAttribute('aria-label', 'Ver fotos do ' + it.nome);
+      ver.setAttribute('aria-label', 'Conhecer o ' + it.nome);
       if (cartao) {
         var partes = it.info.split(' · ');
         cartao.querySelector('.vc-num').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
@@ -168,6 +167,22 @@
   fixo.addEventListener('mousemove', function (e) { estado.mx = (e.clientX / window.innerWidth) * 2 - 1; estado.my = (e.clientY / window.innerHeight) * 2 - 1; });
   quadro(); mostra(Math.round(estado.s));
   requestAnimationFrame(gira);
+
+  /* (02/12) a seta da barra e o clique no cartao abrem a pagina do empreendimento (empreendimentos/<slug>.html),
+     com a cortina em circulo na cor dele (assets/vai.js); as fotos ficam na galeria da pagina */
+  function abrePagina(e) {
+    var it = itens[atual < 0 ? 0 : atual];
+    if (!it || !it.url) return;
+    if (e && (e.metaKey || e.ctrlKey)) { window.open(it.url, '_blank'); return; }
+    if (window.dprVai) window.dprVai(it.url, it.fundo, e && e.clientX ? e.clientX : null, e && e.clientY ? e.clientY : null);
+    else window.location.href = it.url;
+  }
+  ver.addEventListener('click', abrePagina);
+  fixo.style.cursor = 'pointer';
+  fixo.addEventListener('click', function (e) {
+    if (e.target.closest('.vit-barra, .vit-lista, a, button')) return;
+    abrePagina(e);
+  });
 
   /* lista: o botao de pontos abre os nomes; clicar leva ate o empreendimento */
   function abreLista(sim) { lista.hidden = !sim; listaBt.setAttribute('aria-expanded', sim ? 'true' : 'false'); }

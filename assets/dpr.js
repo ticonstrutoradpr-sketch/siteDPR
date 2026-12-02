@@ -184,8 +184,8 @@
       ampLeg.textContent = f.leg;
       ampNum.textContent = (idx + 1) + ' de ' + lista.length;
     };
-    var abre = function (fotos) {
-      lista = fotos; voltaFoco = document.activeElement; poe(0);
+    var abre = function (fotos, inicio) {
+      lista = fotos; voltaFoco = document.activeElement; poe(inicio || 0);
       amp.hidden = false; requestAnimationFrame(function () { amp.classList.add('aberta'); });
       document.body.style.overflow = 'hidden'; $('.amp-fechar', amp).focus();
     };
@@ -195,7 +195,8 @@
       if (voltaFoco) voltaFoco.focus();
     };
     $$('[data-galeria]').forEach(function (b) {
-      b.addEventListener('click', function () { var g = galerias[b.getAttribute('data-galeria')]; if (g && g.length) abre(g); });
+      /* data-i: abre na foto clicada (galeria das paginas dos empreendimentos) */
+      b.addEventListener('click', function () { var g = galerias[b.getAttribute('data-galeria')]; if (g && g.length) abre(g, +b.getAttribute('data-i') || 0); });
     });
     $('.amp-fechar', amp).addEventListener('click', fecha);
     $('.amp-ant', amp).addEventListener('click', function () { poe(idx - 1); });

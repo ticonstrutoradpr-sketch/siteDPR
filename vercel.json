@@ -10,6 +10,10 @@
     {
       "source": "/sobre",
       "destination": "/sobre.html"
+    },
+    {
+      "source": "/empreendimentos/:slug",
+      "destination": "/empreendimentos/:slug.html"
     }
   ]
 }
