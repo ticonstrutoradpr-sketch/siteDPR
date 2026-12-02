@@ -93,6 +93,18 @@
   .cam-fato b { font-size: 16px; white-space: nowrap; }
   .cam-fato span { font-size: 11.5px; }
   .cam-link { min-height: 44px; padding: 8px 0; }
+  /* (02/12) "essa parte no mobile esta ruim": em celular baixo o texto subia por cima da bolha e o titulo passava
+     da borda. No celular a secao nao fica mais presa: a cena ocupa o alto e o texto vem embaixo, em fluxo. */
+  .cam { height: auto; }
+  .cam-fixo { position: relative; height: auto; }
+  .cam-c, .cam-veu { bottom: auto; height: calc(var(--topo) + 56svh); }
+  .cam-c { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%); mask-image: linear-gradient(180deg, #000 72%, transparent 98%); }
+  .cam-c[data-z=".6"] { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .cam-fig { height: 50svh; }
+  .cam-veu { background: linear-gradient(0deg, rgba(244, 241, 236, 1) 0%, rgba(244, 241, 236, .7) 12%, rgba(244, 241, 236, 0) 32%); }
+  .cam-txt { height: auto; justify-content: flex-start; padding: calc(var(--topo) + 50svh + 28px) 0 56px; }
+  .cam-txt > * { max-width: 100%; }
+  .cam-titulo, .cam-abertura .cam-titulo { font-size: clamp(28px, 8vw, 38px); overflow-wrap: break-word; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cam { height: auto; }
