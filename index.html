@@ -387,28 +387,19 @@
     </div>
   </section>
 
-  <!-- depoimentos (02/12/2026): frase com palavras subindo, foto em arco que troca em faixas, nomes com barrinhas
-       de tempo (assets/depo.css e depo.js). TEXTOS ILUSTRATIVOS ate chegarem os relatos reais dos clientes. -->
+  <!-- depoimentos, 2a versao delicada (02/12/2026): centrado, arco pequeno, frase em italico fino, fade suave
+       (assets/depo.css e depo.js). TEXTOS ILUSTRATIVOS ate chegarem os relatos reais dos clientes. -->
   <section class="depo" id="depoimentos" aria-labelledby="titulo-depo">
-    <div class="cont">
-      <div class="depo-grade">
-        <div>
-          <div class="depo-cab"><span class="rotulo">Quem já mora</span><h2 id="titulo-depo">Histórias que começaram <em>com uma chave.</em></h2></div>
-          <svg class="depo-aspas" viewBox="0 0 80 56" aria-hidden="true"><path pathLength="1" d="M34 4C16 10 6 22 6 36c0 9 6 16 14 16s13-6 13-13-5-12-12-12c-3 0-5 1-7 2"/><path pathLength="1" d="M76 4C58 10 48 22 48 36c0 9 6 16 14 16s13-6 13-13-5-12-12-12c-3 0-5 1-7 2"/></svg>
-          <p class="depo-frase" aria-live="polite">A gente pagava aluguel havia nove anos. A DPR explicou cada passo do financiamento, e no dia da chave as crianças escolheram o quarto antes mesmo de entrar na sala.</p>
-          <div class="depo-quem"><div><b>Família Souza</b><span>Villaggio Caucaia I · casa entregue</span></div></div>
-        </div>
-        <figure class="depo-lado">
-          <div class="depo-janela"><div class="depo-camada"><img src="/fotos/emp/caucaia1-entregue-sala.webp" alt="" loading="lazy"></div></div>
-          <figcaption class="legenda depo-janela-leg">Foto real · obra entregue</figcaption>
-        </figure>
+    <div class="cont depo-in">
+      <span class="rotulo" id="titulo-depo">Quem já mora</span>
+      <div class="depo-arco"><img src="/fotos/emp/caucaia1-entregue-sala.webp" alt="" loading="lazy"></div>
+      <p class="depo-frase" aria-live="polite">A gente pagava aluguel havia nove anos. A DPR explicou cada passo do financiamento, e no dia da chave as crianças escolheram o quarto antes mesmo de entrar na sala.</p>
+      <div class="depo-quem"><b>Família Souza</b><span>Villaggio Caucaia I · casa entregue</span></div>
+      <div class="depo-nav">
+        <button class="depo-seta" type="button" data-dir="-1" aria-label="Depoimento anterior"><svg viewBox="0 0 26 12" aria-hidden="true"><path d="M25 6H1M7 1L1 6l6 5"/></svg></button>
+        <span class="depo-conta" aria-hidden="true"><span class="depo-atual">01</span><i></i><span>04</span></span>
+        <button class="depo-seta" type="button" data-dir="1" aria-label="Próximo depoimento"><svg viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6h24M19 1l6 5-6 5"/></svg></button>
       </div>
-      <ol class="depo-nomes" style="--n:4">
-        <li><button type="button" aria-pressed="false"><i></i><b>Família Souza</b><small>Villaggio Caucaia I · casa entregue</small></button></li>
-        <li><button type="button" aria-pressed="false"><i></i><b>Ana e Ricardo</b><small>Construíram no próprio terreno · Cotia</small></button></li>
-        <li><button type="button" aria-pressed="false"><i></i><b>Juliana M.</b><small>Villaggio Caucaia II · compradora</small></button></li>
-        <li><button type="button" aria-pressed="false"><i></i><b>Marcos P.</b><small>Moradas das Roseiras II · primeiro imóvel</small></button></li>
-      </ol>
       <p class="legenda depo-nota">Depoimentos ilustrativos, a substituir pelos relatos reais dos clientes.</p>
     </div>
     <script type="application/json" id="depo-dados">[{"nome":"Família Souza","local":"Villaggio Caucaia I · casa entregue","foto":"/fotos/emp/caucaia1-entregue-sala.webp","leg":"Foto real · obra entregue","texto":"A gente pagava aluguel havia nove anos. A DPR explicou cada passo do financiamento, e no dia da chave as crianças escolheram o quarto antes mesmo de entrar na sala."},{"nome":"Ana e Ricardo","local":"Construíram no próprio terreno · Cotia","foto":"/fotos/obras/terreno.webp","leg":"Imagem ilustrativa","texto":"O terreno estava parado havia anos. Numa conversa pelo WhatsApp entendemos o que faltava, e do projeto à obra sempre soubemos qual era o próximo passo."},{"nome":"Juliana M.","local":"Villaggio Caucaia II · compradora","foto":"/fotos/caucaia2/lounge.webp","leg":"Projeto · imagem ilustrativa","texto":"Escolhi pelo lazer e pelo centro comercial na porta de casa. O que me ganhou foi a atenção: nenhuma pergunta ficou sem resposta."},{"nome":"Marcos P.","local":"Moradas das Roseiras II · primeiro imóvel","foto":"/fotos/emp/moradas-torres.webp","leg":"Projeto · imagem ilustrativa","texto":"Achei que nunca ia ter um imóvel no meu nome. A equipe montou a documentação comigo e acompanhou cada etapa até a assinatura."}]</script>
