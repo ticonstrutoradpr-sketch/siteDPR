@@ -20,14 +20,14 @@ export function inicia(fixo, estado) {
   /* papel da fita: degrade claro no sentido da largura */
   var papel = document.createElement('canvas'); papel.width = 256; papel.height = 4;
   var g = papel.getContext('2d'), gr = g.createLinearGradient(0, 0, 256, 0);
-  gr.addColorStop(0, '#E6DFD3'); gr.addColorStop(.5, '#F7F3EC'); gr.addColorStop(1, '#E1D8CA');
+  gr.addColorStop(0, '#DDDDDD'); gr.addColorStop(.5, '#F2F2F2'); gr.addColorStop(1, '#D5D5D5');
   g.fillStyle = gr; g.fillRect(0, 0, 256, 4);
   var tex = new THREE.CanvasTexture(papel); tex.colorSpace = THREE.SRGBColorSpace;
   /* um cartao tipografico por empreendimento (tom mais escuro do fundo, nome fino, fio, local, situacao e o arco da DPR) */
   var hex = function (s) { var n = parseInt(s.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
   var mix = function (a, b, t) { var x = hex(a), y = hex(b); return 'rgb(' + x.map(function (v, i) { return Math.round(v + (y[i] - v) * t); }).join(',') + ')'; };
-  var arco = new Image(); arco.src = '/marca/dpr-arco.png';
-  var letras = new Image(); letras.src = '/marca/dpr-letras.png';
+  var arco = new Image(); arco.src = '/marca/antigo/dpr-vermelho.png';
+  var letras = new Image(); letras.src = '/marca/antigo/dpr-cinza.png';
   var fotos = itens.map(function () { var c = document.createElement('canvas'); c.width = c.height = 1024; var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData = { c: c }; return t; });
   function desenhaCartoes() {
     itens.forEach(function (it, i) {
@@ -49,7 +49,7 @@ export function inicia(fixo, estado) {
       g.fillText((partes[1] || '').toUpperCase(), S / 2 + 3, yb + 64);
       g.globalAlpha = .7; g.fillText([partes[0]].concat(partes.slice(2)).join(' · ').toUpperCase(), S / 2 + 3, yb + 106); g.globalAlpha = 1;
       /* logo oficial da DPR no pe do cartao: letras na cor do texto e arco em areia */
-      [[letras, it.tinta], [arco, '#BC9C74']].forEach(function (par) {
+      [[letras, it.tinta], [arco, '#E41218']].forEach(function (par) {
         var im = par[0]; if (!im.complete || !im.naturalWidth) return;
         var w = 150, hgt = w * 380 / 947, t = document.createElement('canvas'); t.width = w; t.height = hgt;
         var tg = t.getContext('2d'); tg.drawImage(im, 0, 0, w, hgt); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = par[1]; tg.fillRect(0, 0, w, hgt);
@@ -65,7 +65,7 @@ export function inicia(fixo, estado) {
 
   /* fita em pedacos soltos entre os cartoes (com um vao fino junto de cada cartao, como folhas separadas).
      Ao se afastar do cartao, cada pedaco torce meia volta e se curva vindo na direcao de quem olha, como papel enrolando. */
-  var VAO = .07, materialFrente = new THREE.MeshLambertMaterial({ map: tex, side: THREE.FrontSide }), materialVerso = new THREE.MeshLambertMaterial({ color: 0x8a7a6a, side: THREE.BackSide });
+  var VAO = .07, materialFrente = new THREE.MeshLambertMaterial({ map: tex, side: THREE.FrontSide }), materialVerso = new THREE.MeshLambertMaterial({ color: 0x7A7A7A, side: THREE.BackSide });
   var frente = { material: materialFrente }, verso = { material: materialVerso };
   var tira = new THREE.Group(); cena.add(tira);
   var pedacos = [];

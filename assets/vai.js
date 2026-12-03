@@ -9,7 +9,7 @@
     var c = document.createElement('div');
     c.setAttribute('aria-hidden', 'true');
     c.className = 'dpr-veu-troca';
-    c.style.cssText = 'position:fixed;inset:0;z-index:300;pointer-events:none;background:#F4F1EC';
+    c.style.cssText = 'position:fixed;inset:0;z-index:300;pointer-events:none;background:#F5F5F4';
     document.body.appendChild(c);
     var foi = false;
     var segue = function () { if (!foi) { foi = true; window.location.href = url; } };

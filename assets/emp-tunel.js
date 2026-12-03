@@ -12,7 +12,7 @@ export function inicia(sec, fotos) {
   try { render = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'high-performance' }); }
   catch (e) { return false; }
   if (!render.getContext()) return false;
-  var MARFIM = 0xF4F1EC;
+  var MARFIM = 0xF5F5F4;
   render.setClearColor(MARFIM, 1);
   render.outputColorSpace = THREE.SRGBColorSpace;
   var cena = new THREE.Scene();
@@ -22,7 +22,7 @@ export function inicia(sec, fotos) {
 
   /* chao e teto em linhas finas de planta, para dar profundidade ao corredor */
   var linhas = new THREE.Group();
-  var matLinha = new THREE.LineBasicMaterial({ color: 0xBC9C74, transparent: true, opacity: .45 });
+  var matLinha = new THREE.LineBasicMaterial({ color: 0xE41218, transparent: true, opacity: .45 });
   var fim = Z0 - (N + 2) * S;
   [-1.6, 1.6].forEach(function (y) {
     for (var x = -4; x <= 4.01; x += 1) {
@@ -42,11 +42,11 @@ export function inicia(sec, fotos) {
     var grupo = new THREE.Group();
     var H = 1.9, W = H * 1.6;
     /* cada quadro com os seus materiais: some suave quando a camera chega perto ou ja passou */
-    var matSombra = new THREE.MeshBasicMaterial({ color: 0x1A1918, transparent: true, opacity: .1, depthWrite: false });
+    var matSombra = new THREE.MeshBasicMaterial({ color: 0x1A1A1A, transparent: true, opacity: .1, depthWrite: false });
     var matMoldura = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true });
     var sombra = new THREE.Mesh(new THREE.PlaneGeometry(W + .3, H + .3), matSombra); sombra.position.set(.08, -.1, -.03);
     var moldura = new THREE.Mesh(new THREE.PlaneGeometry(W + .16, H + .16), matMoldura); moldura.position.z = -.01;
-    var mat = new THREE.MeshBasicMaterial({ color: 0xD8D2C8, transparent: true });
+    var mat = new THREE.MeshBasicMaterial({ color: 0xDADADA, transparent: true });
     var foto = new THREE.Mesh(new THREE.PlaneGeometry(W, H), mat);
     foto.userData.i = i;
     grupo.add(sombra, moldura, foto);
@@ -78,7 +78,7 @@ export function inicia(sec, fotos) {
   var NP = 260, pos = new Float32Array(NP * 3);
   for (var k = 0; k < NP; k++) { pos[k * 3] = (Math.random() - .5) * 8; pos[k * 3 + 1] = (Math.random() - .5) * 3.2; pos[k * 3 + 2] = 4 - Math.random() * (N * S + 8); }
   var gp = new THREE.BufferGeometry(); gp.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  var poeira = new THREE.Points(gp, new THREE.PointsMaterial({ color: 0xBC9C74, size: .035, transparent: true, opacity: .7, depthWrite: false }));
+  var poeira = new THREE.Points(gp, new THREE.PointsMaterial({ color: 0xE41218, size: .035, transparent: true, opacity: .7, depthWrite: false }));
   cena.add(poeira);
 
   /* tamanho e altura da secao (cada foto = uma parte da rolagem) */

@@ -62,7 +62,7 @@
       grade[r * cols + c] = relevo(x, y, t, sa) * (1 - m) + relevo(x, y, t, sb) * m;
     }
     gc.clearRect(0, 0, CW, CH);
-    gc.strokeStyle = getComputedStyle(fixo).getPropertyValue('--vit-anel-cor').trim() || '#D3BC9C';
+    gc.strokeStyle = getComputedStyle(fixo).getPropertyValue('--vit-anel-cor').trim() || '#DF9093';
     NIVEIS.forEach(function (nivel, k) {
       gc.beginPath();
       for (var r = 0; r < rows - 1; r++) for (var c = 0; c < cols - 1; c++) {

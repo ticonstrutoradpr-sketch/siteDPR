@@ -54,7 +54,7 @@
     var t = calmo ? 0 : (agora - t0) / 1000, cols = Math.ceil(CW / PASSO) + 1, rows = Math.ceil(CH / PASSO) + 1;
     if (!grade || grade.length !== cols * rows) grade = new Float32Array(cols * rows);
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) grade[r * cols + c] = relevo(c * PASSO, r * PASSO, t);
-    gc.clearRect(0, 0, CW, CH); gc.strokeStyle = '#D9D0C3';
+    gc.clearRect(0, 0, CW, CH); gc.strokeStyle = '#CECECE';
     NIV.forEach(function (nv, k) {
       gc.beginPath();
       for (var r = 0; r < rows - 1; r++) for (var c = 0; c < cols - 1; c++) {

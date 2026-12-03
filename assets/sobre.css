@@ -20,8 +20,8 @@
 .sb-ceu-quadro { position: absolute; inset: 0; overflow: hidden; background: #8fb2dc; clip-path: inset(40vh 0 0 0); }
 /* a casa ampliada 4x por IA, por cima da foto, com as bordas esfumadas (nitida no mergulho) */
 .sb-ceu-hd { position: absolute; height: auto; max-width: none; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
-/* a cor da porta (medida na foto: ~ rgb(80, 40, 15)), com um leve brilho da arandela no alto */
-.sb-porta-cor { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #5c2f13 0%, #50280f 50%, #43210c 100%); opacity: var(--pc, 0); pointer-events: none; }
+/* a cor da porta (medida na foto: ~ rgb(48, 48, 48)), com um leve brilho da arandela no alto */
+.sb-porta-cor { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #383838 0%, #303030 50%, #282828 100%); opacity: var(--pc, 0); pointer-events: none; }
 .sb-ceu-recorte { pointer-events: none; opacity: var(--rc, 1); }
 .sb-ceu-homem { position: absolute; height: auto; max-width: none; }
 .sb-ceu-fundo { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; object-position: 8% 50%; filter: blur(22px); }
@@ -30,18 +30,18 @@
 .sb-nuvem { position: absolute; height: auto; pointer-events: none; will-change: transform, opacity; }
 .sb-ceu-txt { position: absolute; left: 0; right: 0; bottom: clamp(30px, 6vh, 60px); opacity: var(--tx, 1); }
 .sb-ceu-txt .cont { display: flex; justify-content: flex-end; }
-.sb-ceu-txt .sb-desce { color: var(--marfim); text-shadow: 0 1px 14px rgba(26, 25, 24, .35); }
-.sb-ceu-txt .sb-desce i { background: rgba(244, 241, 236, .4); }
+.sb-ceu-txt .sb-desce { color: var(--marfim); text-shadow: 0 1px 14px rgba(26, 26, 26, .35); }
+.sb-ceu-txt .sb-desce i { background: rgba(245, 245, 244, .4); }
 .sb-ceu-txt .sb-desce i::after { background: var(--marfim); }
 /* 1. quadro final da abertura: titulo claro sobre a cor da porta; as animacoes esperam .chegou (sobre.js) */
 .sb-abre { position: absolute; inset: 0; display: grid; align-items: end; padding: calc(var(--topo) + 60px) 0 clamp(60px, 10vh, 110px); opacity: var(--ti, 0); }
 .sb-abre .sb-rot { color: var(--areia); }
 .sb-abre h1 { color: var(--marfim) !important; }
-.sb-abre h1 em { color: #d9bf98 !important; }
-.sb-abre .sb-abre-pe { border-top-color: rgba(244, 241, 236, .3); }
-.sb-abre .sb-abre-pe p { color: rgba(244, 241, 236, .88); }
+.sb-abre h1 em { color: #E41218 !important; }
+.sb-abre .sb-abre-pe { border-top-color: rgba(245, 245, 244, .3); }
+.sb-abre .sb-abre-pe p { color: rgba(245, 245, 244, .88); }
 .sb-abre .sb-desce { color: var(--marfim); }
-.sb-abre .sb-desce i { background: rgba(244, 241, 236, .35); }
+.sb-abre .sb-desce i { background: rgba(245, 245, 244, .35); }
 .sb-abre .sb-desce i::after { background: var(--marfim); }
 .sb-abre:not(.chegou) h1 .m > span, .sb-abre:not(.chegou) .sb-abre-pe { animation-play-state: paused; }
 .sb-abre .cont { position: relative; display: grid; gap: 34px; }
@@ -63,7 +63,7 @@
 .sb-manifesto { position: relative; height: 260vh; height: 260svh; }
 .sb-manifesto-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-content: center; gap: 40px; }
 .sb-manifesto-txt { max-width: 22ch; font: 300 clamp(34px, 5vw, 76px)/1.12 var(--titulo); letter-spacing: -.025em; }
-.sb-manifesto-txt span { color: rgba(26, 25, 24, .14); transition: color .5s ease; }
+.sb-manifesto-txt span { color: rgba(26, 26, 26, .14); transition: color .5s ease; }
 .sb-manifesto-txt span.acesa { color: var(--grafite); }
 .sb-manifesto-txt span.dourada.acesa { color: var(--areia-escura); }
 .sb-manifesto-sub { max-width: 52ch; color: var(--taupe); opacity: var(--fim, 0); transform: translateY(calc((1 - var(--fim, 0)) * 16px)); }
@@ -88,10 +88,10 @@
 .sb-painel.ativo { flex: 3.2; }
 .sb-painel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.6s var(--ease), filter 1s; filter: saturate(.75) brightness(.78); }
 .sb-painel.ativo img { transform: scale(1); filter: saturate(.9) brightness(.86); }
-.sb-painel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26, 25, 24, 0) 35%, rgba(26, 25, 24, .62) 100%); }
+.sb-painel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26, 26, 26, 0) 35%, rgba(26, 26, 26, .62) 100%); }
 .sb-painel-t { position: absolute; left: 26px; right: 26px; bottom: 26px; z-index: 1; display: grid; gap: 12px; }
 .sb-painel h3 { font-weight: 300; font-size: clamp(22px, 2vw, 30px); line-height: 1.1; white-space: nowrap; }
-.sb-painel p { max-width: 38ch; font-size: 16px; color: rgba(244, 241, 236, .86); opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .8s var(--ease); }
+.sb-painel p { max-width: 38ch; font-size: 16px; color: rgba(245, 245, 244, .86); opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .8s var(--ease); }
 .sb-painel.ativo p { opacity: 1; transform: none; transition-delay: .35s; }
 .sb-painel-fio { width: 34px; height: 1px; background: var(--areia); transform-origin: left; transform: scaleX(.4); transition: transform .8s var(--ease); }
 .sb-painel.ativo .sb-painel-fio { transform: scaleX(1); }
@@ -133,7 +133,7 @@
 
 /* 8. chamada final */
 .sb-fim { position: relative; padding: clamp(100px, 18vh, 200px) 0; text-align: center; background: var(--papel); overflow: hidden; }
-.sb-fim::before { content: ''; position: absolute; left: 50%; bottom: -30%; width: min(900px, 120vw); aspect-ratio: 947 / 380; transform: translateX(-50%); background: rgba(188, 156, 116, .22); -webkit-mask: url(/marca/dpr-arco.png) center / 100% 100% no-repeat; mask: url(/marca/dpr-arco.png) center / 100% 100% no-repeat; }
+.sb-fim::before { content: ''; position: absolute; left: 50%; bottom: -30%; width: min(900px, 120vw); aspect-ratio: 947 / 380; transform: translateX(-50%); background: rgba(228, 18, 24, .22); -webkit-mask: url(/marca/antigo/dpr-vermelho.png) center / 100% 100% no-repeat; mask: url(/marca/antigo/dpr-vermelho.png) center / 100% 100% no-repeat; }
 .sb-fim h2 { position: relative; font-weight: 200; font-size: clamp(40px, 6vw, 92px); letter-spacing: -.035em; line-height: 1.04; }
 .sb-fim-acoes { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; margin-top: 34px; }
 

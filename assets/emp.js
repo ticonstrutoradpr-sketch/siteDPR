@@ -161,7 +161,7 @@
     if (!grade || grade.length !== cols * rows) grade = new Float32Array(cols * rows);
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) grade[r * cols + c] = relevo(c * PASSO, r * PASSO, t, semente);
     gc.clearRect(0, 0, CW, CH);
-    gc.strokeStyle = '#C9BFB1';
+    gc.strokeStyle = '#BDBDBD';
     NIVEIS.forEach(function (nivel, k) {
       gc.beginPath();
       for (var r = 0; r < rows - 1; r++) for (var c = 0; c < cols - 1; c++) {

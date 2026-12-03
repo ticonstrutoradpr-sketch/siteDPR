@@ -13,7 +13,7 @@
 .depo-cab h2 em { font-style: italic; color: var(--areia-escura); }
 .depo-indice { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linha-clara); }
 .depo-indice li { border-bottom: 1px solid var(--linha-clara); }
-.depo-indice button { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 2px 14px; width: 100%; padding: 16px 0; border: 0; background: none; text-align: left; cursor: pointer; color: #A39689; transition: color .5s; }
+.depo-indice button { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 2px 14px; width: 100%; padding: 16px 0; border: 0; background: none; text-align: left; cursor: pointer; color: #969696; transition: color .5s; }
 .depo-indice button::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--areia-escura); transform: scaleX(0); transform-origin: left; }
 .depo-indice .n { grid-row: span 2; font: 300 13px/1.6 var(--titulo); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .depo-indice b { font: 400 16px/1.35 var(--titulo); letter-spacing: -.005em; }
@@ -43,7 +43,7 @@
 .depo-troca { clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.76, 0, .24, 1), opacity .6s; }
 .depo-troca.sai { clip-path: inset(0 0 100% 0); opacity: .4; }
 .depo-troca.entra { clip-path: inset(100% 0 0 0); transition: none; }
-.depo-nota { margin-top: 48px; color: #A39689; }
+.depo-nota { margin-top: 48px; color: #969696; }
 
 .js .depo-grade > * { opacity: 0; transform: translateY(16px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
 .js .depo.vis .depo-grade > * { opacity: 1; transform: none; }

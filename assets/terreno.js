@@ -60,7 +60,7 @@
     if (!W) mede();
     var t = calmo ? 0 : (agora - t0) / 1000, cols = Math.ceil(W / PASSO) + 1, rows = Math.ceil(H / PASSO) + 1, g = new Float32Array(cols * rows);
     for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) g[r * cols + c] = relevo(c * PASSO, r * PASSO, t);
-    gc.clearRect(0, 0, W, H); gc.strokeStyle = '#CFC4B5';
+    gc.clearRect(0, 0, W, H); gc.strokeStyle = '#C2C2C2';
     NIV.forEach(function (nv, k) {
       gc.beginPath();
       for (var r = 0; r < rows - 1; r++) for (var c = 0; c < cols - 1; c++) {

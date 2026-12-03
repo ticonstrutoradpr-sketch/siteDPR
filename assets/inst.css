@@ -27,8 +27,8 @@
 /* trilha das 4 etapas: a linha se preenche com a rolagem */
 .inst-trilha { position: relative; list-style: none; margin: 4px 0 0; padding: 18px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--linha-clara); }
 .inst-trilha::before { content: ''; position: absolute; left: 0; top: -1px; width: 100%; height: 1px; background: var(--areia-escura); transform-origin: left; transform: scaleX(var(--t, 0)); }
-.inst-trilha li { position: relative; font: 500 10.5px/1 var(--titulo); letter-spacing: .2em; text-transform: uppercase; color: rgba(26, 25, 24, .32); transition: color .4s ease; }
-.inst-trilha li::before { content: ''; position: absolute; left: 0; top: -22px; width: 7px; height: 7px; border-radius: 50%; background: var(--marfim); border: 1px solid rgba(26, 25, 24, .3); transition: background .4s ease, border-color .4s ease, transform .4s ease; }
+.inst-trilha li { position: relative; font: 500 10.5px/1 var(--titulo); letter-spacing: .2em; text-transform: uppercase; color: rgba(26, 26, 26, .32); transition: color .4s ease; }
+.inst-trilha li::before { content: ''; position: absolute; left: 0; top: -22px; width: 7px; height: 7px; border-radius: 50%; background: var(--marfim); border: 1px solid rgba(26, 26, 26, .3); transition: background .4s ease, border-color .4s ease, transform .4s ease; }
 .inst-trilha li.feito, .inst-trilha li.agora { color: var(--grafite); }
 .inst-trilha li.feito::before, .inst-trilha li.agora::before { background: var(--areia-escura); border-color: var(--areia-escura); }
 .inst-trilha li.agora::before { transform: scale(1.5); }
@@ -48,17 +48,17 @@ body.na-inst .cartao-flutua { opacity: 0 !important; pointer-events: none !impor
 .inst-cena { display: grid; gap: 14px; justify-self: center; width: min(100%, calc(74vh * .8)); width: min(100%, calc(74svh * .8)); }
 .inst-quadro { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--marfim); -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 62%, transparent 100%); }
 /* veu areia que se espalha a partir da porta (sem foto: tom sobre tom) */
-.inst-tinta { position: absolute; inset: 0; mix-blend-mode: multiply; background: radial-gradient(ellipse at 50.14% 58.4%, rgba(188, 156, 116, .30), rgba(188, 156, 116, .12) 55%, rgba(188, 156, 116, 0) 85%); -webkit-mask-image: radial-gradient(ellipse at 50.14% 58.4%, #000 var(--c1, -30%), transparent var(--c2, 0%)); mask-image: radial-gradient(ellipse at 50.14% 58.4%, #000 var(--c1, -30%), transparent var(--c2, 0%)); }
+.inst-tinta { position: absolute; inset: 0; mix-blend-mode: multiply; background: radial-gradient(ellipse at 50.14% 58.4%, rgba(228, 18, 24, .30), rgba(228, 18, 24, .12) 55%, rgba(228, 18, 24, 0) 85%); -webkit-mask-image: radial-gradient(ellipse at 50.14% 58.4%, #000 var(--c1, -30%), transparent var(--c2, 0%)); mask-image: radial-gradient(ellipse at 50.14% 58.4%, #000 var(--c1, -30%), transparent var(--c2, 0%)); }
 .inst-camada { position: absolute; inset: 0; transform-origin: 50.14% 58.4%; transform: scale(var(--s, 1)); will-change: transform; }
 .inst-camada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .inst-foto { filter: saturate(var(--sat, .35)); -webkit-mask-image: radial-gradient(ellipse at 50.14% 58.4%, #000 var(--c1, -30%), transparent var(--c2, 0%)); mask-image: radial-gradient(ellipse at 50.14% 58.4%, #000 var(--c1, -30%), transparent var(--c2, 0%)); }
 .inst-esboco { mix-blend-mode: multiply; opacity: calc(var(--lapis, 1) * .72); filter: sepia(.6); -webkit-mask-image: linear-gradient(100deg, #000 var(--e1, -30%), transparent var(--e2, 0%)); mask-image: linear-gradient(100deg, #000 var(--e1, -30%), transparent var(--e2, 0%)); }
-.inst-dentro { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: radial-gradient(ellipse at 50% 55%, #FFF9EF 0%, #F6EDDF 45%, var(--marfim) 85%); clip-path: inset(33.26% 36.86% 16.46% 37.14%); }
+.inst-dentro { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: radial-gradient(ellipse at 50% 55%, #F7F7F7 0%, #EBEBEB 45%, var(--marfim) 85%); clip-path: inset(33.26% 36.86% 16.46% 37.14%); }
 .inst-bemvindo { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 0 12%; text-align: center; font: 200 clamp(24px, 2.4vw, 38px)/1.15 var(--titulo); letter-spacing: -.02em; color: var(--grafite); opacity: var(--bv, 0); transform: scale(calc(1.08 - var(--bv, 0) * .08)); }
 .inst-folhas { perspective: 1100px; perspective-origin: 50.14% 58.4%; }
 .inst-porta { position: absolute; left: 37.14%; top: 33.26%; width: 26%; height: 50.28%; overflow: hidden; opacity: var(--pv, 0); transform-origin: 0 50%; transform: rotateY(var(--porta, 0deg)); background: var(--marfim); isolation: isolate; filter: brightness(calc(1 - var(--abre, 0) * .12)); }
 .inst-porta img { mix-blend-mode: multiply; opacity: .72; filter: sepia(.6); position: absolute; left: -142.86%; top: -66.15%; width: 384.6%; height: 198.9%; max-width: none; object-fit: cover; }
-.inst-luz { position: absolute; inset: 0; pointer-events: none; opacity: var(--luz-o, 0); background: linear-gradient(105deg, transparent 38%, rgba(255, 246, 228, .55) 50%, transparent 62%); transform: translateX(var(--luz, -100%)); mix-blend-mode: soft-light; }
+.inst-luz { position: absolute; inset: 0; pointer-events: none; opacity: var(--luz-o, 0); background: linear-gradient(105deg, transparent 38%, rgba(242, 242, 242, .55) 50%, transparent 62%); transform: translateX(var(--luz, -100%)); mix-blend-mode: soft-light; }
 .inst-legenda { display: flex; justify-content: space-between; margin: 0; font: 500 10px/1 var(--titulo); letter-spacing: .22em; text-transform: uppercase; color: var(--taupe); opacity: var(--leg, 1); }
 
 @media (max-width: 899px) {
