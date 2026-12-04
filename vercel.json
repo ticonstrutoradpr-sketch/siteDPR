@@ -6,6 +6,12 @@
       "permanent": false
     }
   ],
+  "crons": [
+    {
+      "path": "/api/renova-token",
+      "schedule": "0 12 1 * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/sobre",

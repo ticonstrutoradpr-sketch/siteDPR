@@ -96,6 +96,7 @@
   /* video grande, com som: cresce do lugar onde estava ate o centro e, ao fechar, volta para la */
   var modal = sec.querySelector('.mid-modal'), grande = modal.querySelector('.mid-grande-tela'), mv = grande.querySelector('video');
   var titulo = modal.querySelector('#mid-modal-titulo'), codigo = modal.querySelector('.mid-grande-cod'), volta = null, anim = null;
+  var rotulo = modal.querySelector('.mid-grande-rot'), rotuloOriginal = rotulo ? rotulo.textContent : '';
   var CURVA = 'cubic-bezier(.7, 0, .2, 1)';
   function caminho(origem) {
     var a = origem.getBoundingClientRect(), b = grande.getBoundingClientRect();
@@ -105,8 +106,15 @@
     if (!modal.hidden) return;
     volta = card;
     var pequeno = card.querySelector('video'), legenda = card.querySelectorAll('figcaption span');
-    titulo.textContent = (legenda[0] ? legenda[0].textContent : '').replace(/^DPR na m[ií]dia ·\s*/i, '');
+    titulo.textContent = (legenda[0] ? legenda[0].textContent : '').replace(/^(DPR na m[ií]dia|Instagram) ·\s*/i, '');
     codigo.textContent = legenda[1] ? legenda[1].textContent : '';
+    if (rotulo) rotulo.textContent = card.getAttribute('data-link') ? 'Instagram · @dpr.construtora' : rotuloOriginal;
+    if (card.getAttribute('data-link')) { // reel: link para o post no Instagram
+      var ig = document.createElement('a');
+      ig.className = 'mid-insta'; ig.href = card.getAttribute('data-link'); ig.target = '_blank'; ig.rel = 'noopener';
+      ig.textContent = 'Ver no Instagram';
+      codigo.textContent = ''; codigo.appendChild(ig);
+    }
     mv.src = pequeno.getAttribute('data-src');
     try { mv.currentTime = pequeno.currentTime || 0; } catch (e) {}
     mv.muted = false; mv.controls = false;
@@ -132,10 +140,55 @@
       document.body.style.overflow = ''; card.focus({ preventScroll: true });
     };
   }
-  cards.forEach(function (card) {
-    card.addEventListener('click', function () { abre(card); });
+  function ligaCard(card) {
+    card.addEventListener('click', function (ev) { if (ev.target.closest('a')) return; abre(card); });
     card.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abre(card); } });
-  });
+  }
+  cards.forEach(ligaCard);
+
+  /* (04/12/2026) REELS DO INSTAGRAM (@dpr.construtora): /api/reels traz os ultimos reels (funcao da Vercel,
+     o token fica so la). Com 3 ou mais, eles tomam o lugar dos videos provisorios, em pe (9:16).
+     Sem token, erro ou poucos reels: ficam os videos de sempre. */
+  var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  function dataCurta(iso) { var d = new Date(iso); return isNaN(d) ? '' : String(d.getDate()).padStart(2, '0') + ' ' + MESES[d.getMonth()] + ' ' + d.getFullYear(); }
+  function cardDoReel(r) {
+    var nome = r.legenda || 'Reel da DPR';
+    var fig = document.createElement('figure');
+    fig.className = 'mid-card'; fig.tabIndex = 0; fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Assistir: ' + nome);
+    if (r.link) fig.setAttribute('data-link', r.link);
+    var tela = document.createElement('div'); tela.className = 'mid-tela';
+    var v = document.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    if (r.capa) v.poster = r.capa;
+    v.setAttribute('data-src', r.video);
+    var play = document.createElement('span'); play.className = 'mid-play'; play.setAttribute('aria-hidden', 'true');
+    tela.appendChild(v); tela.appendChild(play);
+    var cap = document.createElement('figcaption');
+    var a = document.createElement('span'); a.textContent = 'Instagram · ' + nome;
+    var b = document.createElement('span'); b.textContent = dataCurta(r.data);
+    cap.appendChild(a); cap.appendChild(b);
+    fig.appendChild(tela); fig.appendChild(cap);
+    return fig;
+  }
+  function trocaCards(novos) {
+    if (!modal.hidden) return;
+    cards.forEach(function (c) { var v = c.querySelector('video'); if (v) v.pause(); c.remove(); });
+    cards = novos;
+    cards.forEach(function (c) { palco.appendChild(c); ligaCard(c); });
+    sec.classList.add('mid-reels');
+    quadro();
+  }
+  if (window.fetch) {
+    fetch('/api/reels', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var lista = j && j.ok && j.reels ? j.reels.filter(function (r) { return r && r.video; }) : [];
+        if (lista.length >= 3) trocaCards(lista.map(cardDoReel));
+      })
+      .catch(function () {});
+  }
+
   modal.querySelector('.mid-fechar').addEventListener('click', fecha);
   modal.querySelector('.mid-veu').addEventListener('click', fecha);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !modal.hidden) fecha(); });

@@ -695,3 +695,25 @@ body.na-vitrine .cartao-flutua, body.na-vitrine .zap, body.na-midia .cartao-flut
   .casa, .casa * { animation: none !important; }
   .js [data-revela] { opacity: 1; transform: none; transition: none; }
 }
+
+/* (04/12/2026) Na midia com os REELS do Instagram (assets/midia.js poe .mid-reels): cartoes e video grande em pe (9:16).
+   Ultimo bloco da folha de proposito: vence as regras de celular acima. */
+.mid-reels .mid-card { width: min(300px, 21vw); }
+.mid-reels .mid-card video { aspect-ratio: 9 / 16; }
+.mid-reels .mid-card figcaption { margin-top: 30%; }
+.mid-reels .mid-card figcaption span:first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mid-reels .mid-card figcaption span:last-child { flex: none; white-space: nowrap; }
+.mid-reels .mid-grande { width: min(440px, 100%, calc((100svh - 250px) * 9 / 16)); }
+.mid-reels .mid-grande-tela video { aspect-ratio: 9 / 16; }
+.mid-reels .mid-grande figcaption { grid-template-columns: 1fr auto; gap: 12px 16px; }
+.mid-reels .mid-grande-rot { grid-column: 1; grid-row: 1; }
+.mid-reels .mid-grande-cod { grid-column: 2; grid-row: 1; }
+.mid-reels .mid-grande b { grid-column: 1 / -1; grid-row: 2; font-size: clamp(18px, 1.6vw, 22px); }
+.mid-insta { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.mid-insta:hover { color: var(--grafite); }
+@media (max-width: 899px) {
+  .mid-reels .mid-card { width: 44vw; }
+  .mid-reels .mid-card figcaption { margin-top: 26%; }
+  .mid-reels .mid-grande { width: min(88vw, calc((100svh - 230px) * 9 / 16)); }
+  .mid-reels .mid-grande b { font-size: 18px; }
+}
