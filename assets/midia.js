@@ -179,6 +179,18 @@
     sec.classList.add('mid-reels');
     quadro();
   }
+  /* (07/12/2026) os reels que ela baixou do @dpr.construtora (pasta reels/, recomprimidos com som): entram
+     logo ao abrir, no lugar dos videos provisorios. Se o token do Instagram existir, /api/reels troca pelos mais novos. */
+  var PERFIL_IG = 'https://www.instagram.com/dpr.construtora/';
+  var REELS_LOCAIS = [
+    { video: '/reels/reel-1.mp4', capa: '/reels/reel-1.webp', legenda: 'Obra em andamento' },
+    { video: '/reels/reel-2.mp4', capa: '/reels/reel-2.webp', legenda: 'A arte da construção' },
+    { video: '/reels/reel-3.mp4', capa: '/reels/reel-3.webp', legenda: 'Terraplenagem vista do alto' },
+    { video: '/reels/reel-4.mp4', capa: '/reels/reel-4.webp', legenda: 'Minha Casa Minha Vida' },
+    { video: '/reels/reel-5.mp4', capa: '/reels/reel-5.webp', legenda: 'As obras já começaram' }
+  ].map(function (r) { r.link = PERFIL_IG; r.data = ''; return r; });
+  trocaCards(REELS_LOCAIS.map(cardDoReel));
+
   if (window.fetch) {
     fetch('/api/reels', { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
