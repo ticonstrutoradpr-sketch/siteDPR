@@ -134,7 +134,8 @@
   function mostraFrase(a) {
     if (!a || !leg) return;
     var f = a.getAttribute('data-frase');
-    if (casa) casa.setAttribute('data-modo', a.getAttribute('href').split('#').pop());
+    /* data-modo no proprio item vale mais que o href (a Central do Cliente e um link externo) */
+    if (casa) casa.setAttribute('data-modo', a.getAttribute('data-modo') || a.getAttribute('href').split('#').pop());
     if (leg.textContent === f) return;
     leg.textContent = f;
     leg.classList.remove('troca'); void leg.offsetWidth; leg.classList.add('troca');
